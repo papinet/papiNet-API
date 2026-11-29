@@ -2662,10 +2662,10 @@ components:
                       properties:
                         certificationBody:
                           type: string
-                          minlength: 1
+                          minLength: 1
                         value:
                           type: string
-                          minlength: 1
+                          minLength: 1
                     certificationPercentage:
                       type: number
                       exclusiveMinimum: 0
@@ -2691,26 +2691,27 @@ components:
                                   - EUDRDueDiligenceStatementReferenceNumber
                               value:
                                 type: string
-                                minlength: 1
+                                minLength: 1
                           subReference:
                             type: object
                             unevaluatedProperties: false
                             required:
                               - identifier
-                            identifier:
-                              type: object
-                              unevaluatedProperties: false
-                              required:
-                                - type
-                                - value
-                              properties:
-                                type:
-                                  type: string
-                                  enum:
-                                    - EUDRDueDiligenceStatementVerificationNumber
-                                value:
-                                  type: string
-                                  minLength: 1
+                            properties: 
+                              identifier:
+                                type: object
+                                unevaluatedProperties: false
+                                required:
+                                  - type
+                                  - value
+                                properties:
+                                  type:
+                                    type: string
+                                    enum:
+                                      - EUDRDueDiligenceStatementVerificationNumber
+                                  value:
+                                    type: string
+                                    minLength: 1
               loadingCharacteristics:
                 type: array
                 minItems: 1
@@ -4036,10 +4037,10 @@ components:
                             properties:
                               certificationBody:
                                 type: string
-                                minlength: 1
+                                minLength: 1
                               value:
                                 type: string
-                                minlength: 1
+                                minLength: 1
                           certificationPercentage:
                             type: number
                             exclusiveMinimum: 0
@@ -4065,26 +4066,27 @@ components:
                                         - EUDRDueDiligenceStatementReferenceNumber
                                     value:
                                       type: string
-                                      minlength: 1
+                                      minLength: 1
                                 subReference:
                                   type: object
                                   unevaluatedProperties: false
                                   required:
                                     - identifier
-                                  identifier:
-                                    type: object
-                                    unevaluatedProperties: false
-                                    required:
-                                      - type
-                                      - value
-                                    properties:
-                                      type:
-                                        type: string
-                                        enum:
-                                          - EUDRDueDiligenceStatementVerificationNumber
-                                      value:
-                                        type: string
-                                        minLength: 1
+                                  properties:
+                                    identifier:
+                                      type: object
+                                      unevaluatedProperties: false
+                                      required:
+                                        - type
+                                        - value
+                                      properties:
+                                        type:
+                                          type: string
+                                          enum:
+                                            - EUDRDueDiligenceStatementVerificationNumber
+                                        value:
+                                          type: string
+                                          minLength: 1
                     loadingCharacteristics:
                       type: array
                       minItems: 1
@@ -6116,10 +6118,10 @@ components:
                             properties:
                               certificationBody:
                                 type: string
-                                minlength: 1
+                                minLength: 1
                               value:
                                 type: string
-                                minlength: 1
+                                minLength: 1
                           certificationPercentage:
                             type: number
                             exclusiveMinimum: 0
@@ -6145,26 +6147,27 @@ components:
                                         - EUDRDueDiligenceStatementReferenceNumber
                                     value:
                                       type: string
-                                      minlength: 1
+                                      minLength: 1
                                 subReference:
                                   type: object
                                   unevaluatedProperties: false
                                   required:
                                     - identifier
-                                  identifier:
-                                    type: object
-                                    unevaluatedProperties: false
-                                    required:
-                                      - type
-                                      - value
-                                    properties:
-                                      type:
-                                        type: string
-                                        enum:
-                                          - EUDRDueDiligenceStatementVerificationNumber
-                                      value:
-                                        type: string
-                                        minLength: 1
+                                  properties:
+                                    identifier:
+                                      type: object
+                                      unevaluatedProperties: false
+                                      required:
+                                        - type
+                                        - value
+                                      properties:
+                                        type:
+                                          type: string
+                                          enum:
+                                            - EUDRDueDiligenceStatementVerificationNumber
+                                        value:
+                                          type: string
+                                          minLength: 1
                     loadingCharacteristics:
                       type: array
                       minItems: 1
