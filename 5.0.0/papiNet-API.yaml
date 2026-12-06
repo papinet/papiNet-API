@@ -125,7 +125,7 @@ paths:
           description: filter based on `shipToLocation.identifierBySupplier`.
       responses:
         "200":
-          description: OK
+          description: OK, when items found and when no items found a response body with an empty collection.
           content:
             application/json:
               schema:
@@ -295,7 +295,7 @@ paths:
             MUST be used combined with query parameters `references.type` and `references.assignedBy`.
       responses:
         "200":
-          description: OK
+          description: OK, when items found and when no items found a response body with an empty collection.
           content:
             application/json:
               schema:
@@ -349,9 +349,9 @@ paths:
               $ref: "#/components/schemas/LogisticsDeliveryNoteById"
       responses:
         "201":
-          description: Created
+          description: Created, with no reponse body, when created successfully.
         "204":
-          description: No Content
+          description: No Content, with no response body, when replaced successfully.
         "400":
           description: Bad Request
   /logistics-goods-receipts/{logisticsGoodsReceiptId}:
@@ -377,9 +377,9 @@ paths:
               $ref: "#/components/schemas/LogisticsGoodsReceiptById"
       responses:
         "201":
-          description: Created
+          description: Created, with no reponse body, when created successfully.
         "204":
-          description: No Content
+          description: No Content, with no response body, when replaced successfully.
         "400":
           description: Bad Request
   /logistics-delivery-instructions:
@@ -517,7 +517,7 @@ paths:
             MUST be used combined with query parameters `references.type` and `references.assignedBy`.
       responses:
         "200":
-          description: OK
+          description: OK, when items found and when no items found a response body with an empty collection.
           content:
             application/json:
               schema:
@@ -606,7 +606,7 @@ paths:
           description: filter based on `logisticsSupplierParty.identifierBySupplier`.
       responses:
         "200":
-          description: OK
+          description: OK, when items found and when no items found a response body with an empty collection.
           content:
             application/json:
               schema:
@@ -660,9 +660,9 @@ paths:
               $ref: "#/components/schemas/LogisticsInventoryChangeById"
       responses:
         "201":
-          description: Created
+          description: Created, with no reponse body, when created successfully.
         "204":
-          description: No Content
+          description: No Content, with no response body, when replaced successfully.
         "400":
           description: Bad Request
   /logistics-shipments:
@@ -812,7 +812,7 @@ paths:
           description: Filter based on `statusArrivalShipToLocation` (string) (OnTime|Early|Delayed)
       responses:
         "200":
-          description: OK
+          description: OK, when items found and when no items found a response body with an empty collection.
           content:
             application/json:
               schema:
@@ -866,9 +866,9 @@ paths:
               $ref: "#/components/schemas/LogisticsShipmentById"
       responses:
         "201":
-          description: Created
+          description: Created, with no reponse body, when created successfully.
         "204":
-          description: No Content
+          description: No Content, with no response body, when replaced successfully.
         "400":
           description: Bad Request
   /logistics-loading-instructions:
@@ -1007,7 +1007,7 @@ paths:
             MUST be used combined with query parameters `references.type` and `references.assignedBy`.
       responses:
         "200":
-          description: OK
+          description: OK, when items found and when no items found a response body with an empty collection.
           content:
             application/json:
               schema:
@@ -1061,9 +1061,9 @@ paths:
               $ref: "#/components/schemas/LogisticsLoadingInstructionById"
       responses:
         "201":
-          description: Created
+          description: Created, with no reponse body, when created successfully.
         "204":
-          description: No Content
+          description: No Content, with no response body, when replaced successfully.
         "400":
           description: Bad Request        
 components:
