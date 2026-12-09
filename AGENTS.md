@@ -40,8 +40,13 @@ Follow [papiNet-JSON-Style-Guide.md](papiNet-JSON-Style-Guide.md), the authorita
 - **No abbreviations** in paths, parameters, resource names, properties or enum values, except well-known acronyms and `uom` / `...Uom` for "unit of measure".
 - **Don't repeat context the parent already gives**: inside `supplierOrders[]` use `number`, not `supplierOrderNumber`; but keep `purchaseOrderNumber` because it refers to a different object.
 - Every `string` gets `minLength: 1` (unless already constrained by `enum` or `format`). Set `maxLength` only for a business reason, never for a technical one.
-- Every `array` gets `minItems: 1`. An empty collection is returned as `204 No Content` with no body.
-- `...Timestamp` properties are UTC ending in `Z` (`2024-04-23T13:24:26.000Z`); `...DateTime` properties are local ISO 8601 date-times or intervals.
+- Every `array` gets `minItems: 1`, **except** the items array of a list response, which gets `minItems: 0` so an empty list is possible; the list's `count` has `minimum: 0`.
+- **HTTP status codes** (Rule 2):
+  - GET a list: `200 OK`, also when nothing is found (`count: 0` and an empty array, never `204`), or `400 Bad Request`.
+  - GET one item: `200 OK`, `404 Not Found` or `400 Bad Request`.
+  - Create: `PUT /<collection>/{id}` with an `id` (UUID) chosen by the client, never `POST`. It returns `201 Created` without response body, or `400 Bad Request`.
+  - Replace an existing item: `PUT`, returning `204 No Content` without response body, or `400 Bad Request`.
+- `...Timestamp` properties are UTC ending in `Z` (`2024-04-23T13:24:26.000Z`). `actual...DateTime` properties are a local ISO 8601 date-time, without intervals (`2024-04-23T13:24:26`). Other `...DateTime` properties are local ISO 8601 date-times or intervals.
 - Responses carry the full representation of the resource, including its `id`.
 - References to other objects carry only the identifier, not extra lookup data.
 - Keep enumerations to the minimum that applies in the context, and prefer locally defined objects over global reusable ones.
