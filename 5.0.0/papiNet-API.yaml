@@ -5052,7 +5052,7 @@ components:
             name:
               type: string
               minLength: 1
-            coordinatesWGS84:
+            coordinatesWgs84:
               type: object
               unevaluatedProperties: false
               required:
