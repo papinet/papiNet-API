@@ -4325,6 +4325,624 @@
 			"response": {
 				"status": 201
 			}
+		},
+		{
+			"providerState": "UC3_Interaction_0_of_Scenario_A",
+			"description": "UC3_Interaction 0 of Scenario A (Authentication)",
+			"request": {
+				"method": "POST",
+				"path": "/tokens"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"Content-Type": "application/json; charset=utf-8"
+				},
+				"body": {
+					"access_token": "a4f071c3-fe1f-4a45-9eae-07ddcb5bed26",
+					"token_type": "bearer",
+					"expires_in": 86400
+				}
+			}
+		},
+		{
+			"providerState": "UC3_Interaction_1_of_Scenario_A",
+			"description": "UC3_Interaction 1 of Scenario A",
+			"request": {
+				"method": "GET",
+				"path": "/logistics-shipments",
+				"query": "isActive=true"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"Content-Type": "application/json; charset=utf-8"
+				},
+				"body": {
+					"count": 1,
+					"items": [
+						{
+							"id": "899de6f8-8a10-493f-9700-bff702710a13",
+							"number": "String",
+							"timestamp": "2026-11-12T09:30:47.000Z",
+							"isCancelled": false,
+							"isActive": true,
+							"supplierParty": {
+								"identifierBySupplier": "PAPEROWNER",
+								"nameLines": [
+									"Paper Owner"
+								],
+								"address": {
+									"addressLines": [
+										"Paper Road 1"
+									],
+									"city": "CITY",
+									"postalCode": "12345",
+									"countryCode": "SE"
+								}
+							},
+							"logisticsSupplierParty": {
+								"identifierBySupplier": "TERM",
+								"nameLines": [
+									"TermName"
+								],
+								"address": {
+									"addressLines": [
+										"Term Road 1"
+									],
+									"city": "CITY 2",
+									"postalCode": "34567",
+									"countryCode": "SE"
+								}
+							},
+							"shipFromLocation": {
+								"type": "Mill",
+								"identifierBySupplier": "PAPEROWNER",
+								"nameLines": [
+									"Paper Owner"
+								],
+								"address": {
+									"addressLines": [
+										"Paper Road 1"
+									],
+									"city": "CITY",
+									"postalCode": "12345",
+									"countryCode": "SE"
+								}
+							},
+							"shipToLocation": {
+								"type": "Terminal",
+								"identifierBySupplier": "TERM",
+								"nameLines": [
+									"TermName"
+								],
+								"address": {
+									"addressLines": [
+										"Term Road 1"
+									],
+									"city": "CITY 2",
+									"postalCode": "34567",
+									"countryCode": "SE"
+								}
+							},
+							"references": [
+								{
+									"type": "DeliveryNote",
+									"number": "LDN3800",
+									"assignedBy": "Forwarder",
+									"assigningPartyIdentifierBySupplier": "TERM"
+								}
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"providerState": "UC3_Interaction_2_of_Scenario_A",
+			"description": "UC3_Interaction 2 of Scenario A",
+			"request": {
+				"method": "GET",
+				"path": "/logistics-shipments/899de6f8-8a10-493f-9700-bff702710a13"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"Content-Type": "application/json; charset=utf-8"
+				},
+				"body": {
+					"id": "899de6f8-8a10-493f-9700-bff702710a13",
+					"number": "LDN3800",
+					"timestamp": "2026-11-12T09:35:12.000Z",
+					"isActive": true,
+					"isCancelled": false,
+					"supplierParty": {
+						"identifierBySupplier": "PAPEROWNER",
+						"nameLines": [
+							"Paper Owner"
+						],
+						"address": {
+							"addressLines": [
+								"Paper Road 1"
+							],
+							"city": "CITY",
+							"postalCode": "12345",
+							"countryCode": "SE"
+						}
+					},
+					"logisticsSupplierParty": {
+						"identifierBySupplier": "TERM",
+						"nameLines": [
+							"TermName"
+						],
+						"address": {
+							"addressLines": [
+								"Term Road 1"
+							],
+							"city": "CITY 2",
+							"postalCode": "34567",
+							"countryCode": "SE"
+						}
+					},
+					"shipFromLocation": {
+						"type": "Mill",
+						"identifierBySupplier": "PAPEROWNER",
+						"nameLines": [
+							"Paper Owner"
+						],
+						"address": {
+							"addressLines": [
+								"Paper Road 1"
+							],
+							"city": "CITY",
+							"postalCode": "12345",
+							"countryCode": "SE"
+						}
+					},
+					"shipToLocation": {
+						"type": "Terminal",
+						"identifierBySupplier": "TERM",
+						"nameLines": [
+							"TermName"
+						],
+						"address": {
+							"addressLines": [
+								"Term Road 1"
+							],
+							"city": "CITY 2",
+							"postalCode": "34567",
+							"countryCode": "SE"
+						}
+					},
+					"mainCarrierParty": {
+						"identifierBySupplier": "CARRIER2",
+						"nameLines": [
+							"CARRIER2"
+						]
+					},
+					"references": [
+						{
+							"type": "DeliveryNote",
+							"number": "LDN3800",
+							"assignedBy": "Forwarder",
+							"assigningPartyIdentifierBySupplier": "PAPEROWNER"
+						}
+					],
+					"statusArrivalShipFromLocation": "Delayed",
+					"scheduledDateTimeOfArrivalShipToLocation": "2024-11-14T12:00",
+					"estimatedDateTimeOfArrivalShipToLocation": "2024-11-15T03:00",
+					"eventType": "OnRouteToShipToLocation",
+					"eventTimestamp": "2026-11-12T09:29:13.000Z",
+					"eventLocation": {
+						"name": "Waypoint",
+						"coordinatesWGS84": {
+							"latitude": 62.523785,
+							"longitude": 17.471277
+						}
+					},
+					"transport": {
+						"modeType": "Road",
+						"vehicle": {
+							"type": "Truck",
+							"identifier": {
+								"type": "LicencePlateNumber",
+								"value": "ABC12D",
+								"countryCode": "SE"
+							}
+						},
+						"characteristics": {
+							"safetyAndEnvironmentDetails": [
+								{
+									"type": "CarbonDioxide(CO2)Emission",
+									"quantity": {
+										"context": "Predicted",
+										"type": "NominalWeight",
+										"value": 915.0,
+										"uom": "KilogramCO2e"
+									}
+								}
+							]
+						}
+					}
+				}
+			}
+		},
+		{
+			"providerState": "UC3_Interaction_0_of_Scenario_B",
+			"description": "UC3_Interaction 0 of Scenario B (Authentication)",
+			"request": {
+				"method": "POST",
+				"path": "/tokens"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"Content-Type": "application/json; charset=utf-8"
+				},
+				"body": {
+					"access_token": "a4f071c3-fe1f-4a45-9eae-07ddcb5bed26",
+					"token_type": "bearer",
+					"expires_in": 86400
+				}
+			}
+		},
+		{
+			"providerState": "UC3_Interaction_1_of_Scenario_B",
+			"description": "UC3_Interaction 1 of Scenario B",
+			"request": {
+				"method": "PUT",
+				"path": "/logistics-shipments/241119a4-d32d-4c5d-83c7-253211b0530f",
+				"headers": {
+					"Authorization": "Bearer a4f071c3-fe1f-4a45-9eae-07ddcb5bed26",
+					"Content-Type": "application/json"
+				},
+				"body": {
+					"id": "241119a4-d32d-4c5d-83c7-253211b0530f",
+					"number": "SS6789",
+					"timestamp": "2024-05-24T06:30:47.000Z",
+					"isActive": true,
+					"isCancelled": false,
+					"supplierParty": {
+						"identifierBySupplier": "PAPEROWNER",
+						"nameLines": [
+							"Paper Owner"
+						],
+						"address": {
+							"addressLines": [
+								"Paper Road 1"
+							],
+							"city": "CITY",
+							"postalCode": "12345",
+							"countryCode": "SE"
+						}
+					},
+					"logisticsSupplierParty": {
+						"identifierBySupplier": "TERM",
+						"nameLines": [
+							"TermName"
+						],
+						"address": {
+							"addressLines": [
+								"Term Road 1"
+							],
+							"city": "CITY 2",
+							"postalCode": "34567",
+							"countryCode": "SE"
+						}
+					},
+					"shipFromLocation": {
+						"type": "Terminal",
+						"identifierBySupplier": "TERM",
+						"nameLines": [
+							"TermName"
+						],
+						"address": {
+							"addressLines": [
+								"Term Road 1"
+							],
+							"city": "CITY 2",
+							"postalCode": "34567",
+							"countryCode": "SE"
+						}
+					},
+					"shipToLocation": {
+						"type": "CustomerFacility",
+						"identifierBySupplier": "DEST1",
+						"nameLines": [
+							"CustomerName"
+						],
+						"address": {
+							"addressLines": [
+								"Customer Road 1"
+							],
+							"city": "CITY",
+							"postalCode": "23456",
+							"countryCode": "BE"
+						}
+					},
+					"mainCarrierParty": {
+						"identifierBySupplier": "CARRIER",
+						"nameLines": [
+							"CARRIER"
+						]
+					},
+					"references": [
+						{
+							"type": "DeliveryNote",
+							"number": "LDN6789",
+							"assignedBy": "Forwarder",
+							"assigningPartyIdentifierBySupplier": "TERM"
+						}
+					],
+					"statusArrivalShipToLocation": "OnTime",
+					"scheduledDateTimeOfArrivalShipToLocation": "2024-05-24T10:00",
+					"estimatedDateTimeOfArrivalShipToLocation": "2024-05-24T09:42",
+					"eventType": "OnRouteToShipToLocation",
+					"eventTimestamp": "2026-11-09T06:25:23.000Z",
+					"eventLocation": {
+						"name": "Waypoint 23",
+						"coordinatesWGS84": {
+							"latitude": 51.080703,
+							"longitude": 5.449962
+						}
+					},
+					"transport": {
+						"modeType": "Road",
+						"vehicle": {
+							"type": "Truck",
+							"identifier": {
+								"type": "LicencePlateNumber",
+								"value": "Q-APD-741",
+								"countryCode": "BE"
+							}
+						}
+					}
+				}
+			},
+			"response": {
+				"status": 201
+			}
+		},
+		{
+			"providerState": "UC3_Interaction_0_of_Scenario_C",
+			"description": "UC3_Interaction 0 of Scenario C (Authentication)",
+			"request": {
+				"method": "POST",
+				"path": "/tokens"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"Content-Type": "application/json; charset=utf-8"
+				},
+				"body": {
+					"access_token": "a4f071c3-fe1f-4a45-9eae-07ddcb5bed26",
+					"token_type": "bearer",
+					"expires_in": 86400
+				}
+			}
+		},
+		{
+			"providerState": "UC3_Interaction_1_of_Scenario_C",
+			"description": "UC3_Interaction 1 of Scenario C",
+			"request": {
+				"method": "GET",
+				"path": "/logistics-shipments",
+				"query": "isActive=true"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"Content-Type": "application/json; charset=utf-8"
+				},
+				"body": {
+					"count": 1,
+					"items": [
+						{
+							"id": "eefb63cc-8e45-4549-b3e6-99adec2ebb5b",
+							"number": "String",
+							"timestamp": "2026-11-20T11:17:13.000Z",
+							"isCancelled": false,
+							"isActive": true,
+							"supplierParty": {
+								"identifierBySupplier": "PAPEROWNER",
+								"nameLines": [
+									"Paper Owner"
+								],
+								"address": {
+									"addressLines": [
+										"Paper Road 1"
+									],
+									"city": "CITY",
+									"postalCode": "12345",
+									"countryCode": "SE"
+								}
+							},
+							"logisticsSupplierParty": {
+								"identifierBySupplier": "TERM",
+								"nameLines": [
+									"TermName"
+								],
+								"address": {
+									"addressLines": [
+										"Term Road 1"
+									],
+									"city": "CITY 2",
+									"postalCode": "34567",
+									"countryCode": "SE"
+								}
+							},
+							"shipFromLocation": {
+								"type": "Terminal",
+								"identifierBySupplier": "TERM",
+								"nameLines": [
+									"TermName"
+								],
+								"address": {
+									"addressLines": [
+										"Term Road 1"
+									],
+									"city": "CITY 2",
+									"postalCode": "34567",
+									"countryCode": "SE"
+								}
+							},
+							"shipToLocation": {
+								"type": "Terminal",
+								"identifierBySupplier": "WAREHOUSE1",
+								"nameLines": [
+									"Warehouse1Name"
+								],
+								"address": {
+									"addressLines": [
+										"Warehouse Road 2"
+									],
+									"city": "CITY 3",
+									"postalCode": "34787",
+									"countryCode": "SE"
+								}
+							},
+							"references": [
+								{
+									"type": "DeliveryNote",
+									"number": "LDN1900",
+									"assignedBy": "Forwarder",
+									"assigningPartyIdentifierBySupplier": "LSUPPLIER"
+								}
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"providerState": "UC3_Interaction_2_of_Scenario_C",
+			"description": "UC3_Interaction 2 of Scenario C",
+			"request": {
+				"method": "GET",
+				"path": "/logistics-shipments/eefb63cc-8e45-4549-b3e6-99adec2ebb5b"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"Content-Type": "application/json; charset=utf-8"
+				},
+				"body": {
+					"id": "eefb63cc-8e45-4549-b3e6-99adec2ebb5b",
+					"number": "LDN1900",
+					"timestamp": "2026-11-20T11:20:10.000Z",
+					"isActive": true,
+					"isCancelled": false,
+					"supplierParty": {
+						"identifierBySupplier": "PAPEROWNER",
+						"nameLines": [
+							"Paper Owner"
+						],
+						"address": {
+							"addressLines": [
+								"Paper Road 1"
+							],
+							"city": "CITY",
+							"postalCode": "12345",
+							"countryCode": "SE"
+						}
+					},
+					"logisticsSupplierParty": {
+						"identifierBySupplier": "LSUPPLIER",
+						"nameLines": [
+							"LSupplier"
+						],
+						"address": {
+							"addressLines": [
+								"Logistics Road 1"
+							],
+							"city": "CITY 3",
+							"postalCode": "56789",
+							"countryCode": "PL"
+						}
+					},
+					"shipFromLocation": {
+						"type": "Terminal",
+						"identifierBySupplier": "TERM",
+						"nameLines": [
+							"TermName"
+						],
+						"address": {
+							"addressLines": [
+								"Term Road 1"
+							],
+							"city": "CITY 2",
+							"postalCode": "34567",
+							"countryCode": "SE"
+						}
+					},
+					"shipToLocation": {
+						"type": "Terminal",
+						"identifierBySupplier": "WAREHOUSE1",
+						"nameLines": [
+							"Warehouse1Name"
+						],
+						"address": {
+							"addressLines": [
+								"Warehouse Road 2"
+							],
+							"city": "CITY 3",
+							"postalCode": "34787",
+							"countryCode": "SE"
+						}
+					},
+					"mainCarrierParty": {
+						"identifierBySupplier": "LSUPPLIER",
+						"nameLines": [
+							"LSupplier"
+						]
+					},
+					"references": [
+						{
+							"type": "DeliveryNote",
+							"number": "LDN1900",
+							"assignedBy": "Forwarder",
+							"assigningPartyIdentifierBySupplier": "LSUPPLIER"
+						}
+					],
+					"statusArrivalShipFromLocation": "Early",
+					"scheduledDateTimeOfArrivalShipToLocation": "2026-11-22T12:00",
+					"estimatedDateTimeOfArrivalShipToLocation": "2024-11-23T11:00",
+					"eventType": "OnRouteToShipToLocation",
+					"eventTimestamp": "2026-11-20T11:20:03.000Z",
+					"eventLocation": {
+						"name": "Waypoint",
+						"coordinatesWGS84": {
+							"latitude": 55.574183,
+							"longitude": 13.368616
+						}
+					},
+					"transport": {
+						"modeType": "Rail",
+						"vehicle": {
+							"type": "Train",
+							"identifier": {
+								"type": "TrainNumber",
+								"value": "SK887766",
+								"countryCode": "SE"
+							}
+						},
+						"characteristics": {
+							"safetyAndEnvironmentDetails": [
+								{
+									"type": "CarbonDioxide(CO2)Emission",
+									"quantity": {
+										"context": "Predicted",
+										"type": "NominalWeight",
+										"value": 678.0,
+										"uom": "KilogramCO2e"
+									}
+								}
+							]
+						}
+					}
+				}
+			}
 		}
 	]
 }
