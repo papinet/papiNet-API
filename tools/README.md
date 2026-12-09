@@ -141,7 +141,7 @@ You can install Python without administrative rights using the Python Windows In
 This Python script checks the example interactions of a version's Pact file (`stub/papiNet.PACT.json` or `mock/papiNet.PACT.json`) against the OpenAPI document `papiNet-API.yaml` of the same version. For each interaction it finds the matching operation, validates the request and response bodies against their schemas, and checks that the response status code is documented. It also lists the operations that have no example in the Pact file. It works for any version folder.
 
 ```text
-pip install jsonschema pyyaml rfc3339-validator
+pip install -r requirements.txt
 ```
 
 ```text

@@ -1,0 +1,10 @@
+# Python packages used by the scripts in tools/
+# Install with: pip install -r requirements.txt
+
+# check-pact-against-openapi.py
+jsonschema>=4.18      # 4.18 introduced the `referencing` library used for $ref resolution
+pyyaml>=6.0
+rfc3339-validator>=0.1.4  # enables the `date-time` format check
+
+# check-instances-with-markdown-and-pact.py
+colorama>=0.4.6

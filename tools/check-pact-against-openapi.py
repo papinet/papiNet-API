@@ -17,8 +17,8 @@ Examples:
   python check-pact-against-openapi.py ../5.0.0
   python check-pact-against-openapi.py ../5.0.0/papiNet-API.yaml ../5.0.0/stub/papiNet.PACT.json
 
-Requirements:
-  pip install jsonschema pyyaml rfc3339-validator
+Requirements (from the tools folder):
+  pip install -r requirements.txt
 
 The exit code is 0 when no problem is found, 1 otherwise.
 """
@@ -36,7 +36,7 @@ try:
     from referencing import Registry, Resource
     from referencing.jsonschema import DRAFT202012
 except ImportError:
-    sys.exit("Missing dependencies, run: pip install jsonschema pyyaml rfc3339-validator")
+    sys.exit("Missing dependencies, run from the tools folder: pip install -r requirements.txt")
 
 BASE_URI = "urn:papinet-api"
 HTTP_METHODS = ("get", "put", "post", "delete", "patch", "head", "options")
