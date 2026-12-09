@@ -224,7 +224,7 @@
 			"request": {
 				"method": "GET",
 				"path": "/logistics-delivery-notes",
-				"query": "shipmentStatus=Departed"
+				"query": "eventType=Departed"
 			},
 			"response": {
 				"status": 200,
@@ -240,7 +240,7 @@
 							"timestamp": "2024-05-16T11:46:39Z",
 							"isCancelled": false,
 							"isActive": true,
-							"shipmentStatus": "Departed",
+							"eventType": "Departed",
 							"shipFromLocation": {
 								"identifierBySupplier": "MILL",
 								"nameLines": [
@@ -293,7 +293,7 @@
 					"timestamp": "2024-05-16T11:46:39Z",
 					"isCancelled": false,
 					"isActive": true,
-					"shipmentStatus": "Departed",
+					"eventType": "Departed",
 					"deliveryLegs": [
 						{
 							"number": 1,
@@ -863,8 +863,8 @@
 			"providerState": "UC1_Interaction_5_of_Scenario_A",
 			"description": "UC1_Interaction 5 of Scenario A",
 			"request": {
-				"method": "POST",
-				"path": "/logistics-goods-receipts",
+				"method": "PUT",
+				"path": "/logistics-goods-receipts/3aa556bb-7198-4107-8dd9-450845eb365a",
 				"headers": {
 					"Authorization": "Bearer a4f071c3-fe1f-4a45-9eae-07ddcb5bed26",
 					"Content-Type": "application/json"
@@ -884,10 +884,7 @@
 				}
 			},
 			"response": {
-				"status": 200,
-				"headers": {
-					"Content-Type": "application/json; charset=utf-8"
-				}
+				"status": 201
 			}
 		},
 		{
@@ -912,7 +909,35 @@
 							"timestamp": "2024-05-19T11:47:41Z",
 							"isCancelled": false,
 							"isActive": true,
-							"sequenceCount": 1
+							"shipFromLocation": {
+								"identifierBySupplier": "TERM",
+								"nameLines": [
+									"TermName"
+								],
+								"address": {
+									"addressLines": [
+										"Term Road 1"
+									],
+									"city": "CITY 2",
+									"postalCode": "34567",
+									"countryCode": "SE"
+								}
+							},
+							"shipToLocation": {
+								"identifierBySupplier": "DEST1",
+								"nameLines": [
+									"CustomerName"
+								],
+								"address": {
+									"addressLines": [
+										"Customer Road 1"
+									],
+									"city": "CITY",
+									"postalCode": "23456",
+									"countryCode": "BE"
+								}
+							},
+							"lineItemCount": 1
 						}
 					]
 				}
@@ -936,117 +961,111 @@
 					"timestamp": "2024-05-19T11:47:41Z",
 					"isCancelled": false,
 					"isActive": true,
-					"sequences": [
+					"supplierParty": {
+						"identifierBySupplier": "MILL",
+						"nameLines": [
+							"MillName"
+						],
+						"address": {
+							"addressLines": [
+								"Mill Road 1"
+							],
+							"city": "CITY",
+							"postalCode": "12345",
+							"countryCode": "SE"
+						}
+					},
+					"buyerParty": {
+						"identifierBySupplier": "Buyer",
+						"nameLines": [
+							"BuyerName"
+						],
+						"address": {
+							"addressLines": [
+								"Buyer Road 1"
+							],
+							"city": "CITY",
+							"postalCode": "23456",
+							"countryCode": "BE"
+						}
+					},
+					"deliveryLegs": [
 						{
 							"number": 1,
-							"isCancelled": false,
-							"supplierParty": {
-								"identifierBySupplier": "MILL",
+							"shipFromLocation": {
+								"identifierBySupplier": "TERM",
 								"nameLines": [
-									"MillName"
+									"TermName"
 								],
 								"address": {
 									"addressLines": [
-										"Mill Road 1"
+										"Term Road 1"
 									],
-									"city": "CITY",
-									"postalCode": "12345",
+									"city": "CITY 2",
+									"postalCode": "34567",
 									"countryCode": "SE"
 								}
 							},
-							"buyerParty": {
-								"identifierBySupplier": "Buyer",
+							"shipToLocation": {
+								"identifierBySupplier": "DEST1",
 								"nameLines": [
-									"BuyerName"
+									"CustomerName"
 								],
 								"address": {
 									"addressLines": [
-										"Buyer Road 1"
+										"Customer Road 1"
 									],
 									"city": "CITY",
 									"postalCode": "23456",
 									"countryCode": "BE"
 								}
 							},
-							"deliveryLegs": [
+							"termsOfDelivery": {
+								"incoterms": {
+									"location": "Destination",
+									"code": "DAP",
+									"version": "2020"
+								}
+							},
+							"mainCarrierParty": {
+								"identifierBySupplier": "CARRIER"
+							},
+							"requestedArrivalDateTime": "2024-05-24T10:00",
+							"transport": {
+								"modeType": "Road"
+							}
+						}
+					],
+					"lineItems": [
+						{
+							"number": 1,
+							"supplierOrderNumber": "ABCD-476408",
+							"supplierOrderLineItemNumber": 1,
+							"callOffNumber": "123456SE",
+							"callOffLineItemNumber": 1,
+							"quantities": [
 								{
-									"number": 1,
-									"shipFromLocation": {
-										"identifierBySupplier": "TERM",
-										"nameLines": [
-											"TermName"
-										],
-										"address": {
-											"addressLines": [
-												"Term Road 1"
-											],
-											"city": "CITY 2",
-											"postalCode": "34567",
-											"countryCode": "SE"
-										}
-									},
-									"shipToLocation": {
-										"identifierBySupplier": "DEST1",
-										"nameLines": [
-											"CustomerName"
-										],
-										"address": {
-											"addressLines": [
-												"Customer Road 1"
-											],
-											"city": "CITY",
-											"postalCode": "23456",
-											"countryCode": "BE"
-										}
-									},
-									"termsOfDelivery": {
-										"incoterms": {
-											"location": "Destination",
-											"code": "DAP",
-											"version": "2020"
-										}
-									},
-									"mainCarrierParty": {
-										"identifierBySupplier": "CARRIER"
-									},
-									"requestedArrivalDateTime": "2024-05-24T10:00",
-									"transport": {
-										"modeType": "Road"
-									}
+									"context": "Instructed",
+									"type": "Count",
+									"value": 10,
+									"uom": "ReelPackage"
+								},
+								{
+									"context": "Instructed",
+									"type": "GrossWeight",
+									"value": 20000,
+									"uom": "Kilogram"
 								}
 							],
-							"lineItems": [
+							"loadingCharacteristics": [
 								{
-									"number": 1,
-									"supplierOrderNumber": "ABCD-476408",
-									"supplierOrderLineItemNumber": 1,
-									"callOffNumber": "123456SE",
-									"callOffLineItemNumber": 1,
-									"quantities": [
-										{
-											"context": "Instructed",
-											"type": "Count",
-											"value": 10,
-											"uom": "ReelPackage"
-										},
-										{
-											"context": "Instructed",
-											"type": "GrossWeight",
-											"value": 20000,
-											"uom": "Kilogram"
-										}
-									],
-									"loadingCharacteristics": [
-										{
-											"type": "Standing",
-											"labelOrientation": "BackEndSide"
-										}
-									],
-									"unloadingCharacteristics": [
-										{
-											"text": "GBUNREAR*unloading from back of vehicle Book in - 72h before delivery"
-										}
-									]
+									"type": "Standing",
+									"labelOrientation": "BackEndSide"
+								}
+							],
+							"unloadingCharacteristics": [
+								{
+									"text": "GBUNREAR*unloading from back of vehicle Book in - 72h before delivery"
 								}
 							]
 						}
@@ -1058,8 +1077,8 @@
 			"providerState": "UC1_Interaction_8_of_Scenario_A",
 			"description": "UC1_Interaction 8 of Scenario A",
 			"request": {
-				"method": "POST",
-				"path": "/logistics-delivery-notes",
+				"method": "PUT",
+				"path": "/logistics-delivery-notes/fc190dd0-d239-40db-8196-ea72ae5b4841",
 				"headers": {
 					"Authorization": "Bearer a4f071c3-fe1f-4a45-9eae-07ddcb5bed26",
 					"Content-Type": "application/json"
@@ -1070,7 +1089,7 @@
 					"timestamp": "2024-05-23T12:26:16Z",
 					"isCancelled": false,
 					"isActive": true,
-					"shipmentStatus": "Departed",
+					"eventType": "Departed",
 					"deliveryLegs": [
 						{
 							"number": 1,
@@ -1557,10 +1576,7 @@
 				}
 			},
 			"response": {
-				"status": 200,
-				"headers": {
-					"Content-Type": "application/json; charset=utf-8"
-				}
+				"status": 201
 			}
 		},
 		{
@@ -1776,7 +1792,7 @@
 			"request": {
 				"method": "GET",
 				"path": "/logistics-delivery-notes",
-				"query": "shipmentStatus=Departed"
+				"query": "eventType=Departed"
 			},
 			"response": {
 				"status": 200,
@@ -1792,7 +1808,7 @@
 							"timestamp": "2024-05-16T11:46:39Z",
 							"isCancelled": false,
 							"isActive": true,
-							"shipmentStatus": "Departed",
+							"eventType": "Departed",
 							"shipFromLocation": {
 								"identifierBySupplier": "MILL",
 								"nameLines": [
@@ -1845,7 +1861,7 @@
 					"timestamp": "2024-05-16T11:46:39Z",
 					"isCancelled": false,
 					"isActive": true,
-					"shipmentStatus": "Departed",
+					"eventType": "Departed",
 					"deliveryLegs": [
 						{
 							"number": 1,
@@ -2415,8 +2431,8 @@
 			"providerState": "UC1_Interaction_5_of_Scenario_B",
 			"description": "UC1_Interaction 5 of Scenario B",
 			"request": {
-				"method": "POST",
-				"path": "/logistics-goods-receipts",
+				"method": "PUT",
+				"path": "/logistics-goods-receipts/3aa556bb-7198-4107-8dd9-450845eb365a",
 				"headers": {
 					"Authorization": "Bearer a4f071c3-fe1f-4a45-9eae-07ddcb5bed26",
 					"Content-Type": "application/json"
@@ -2436,10 +2452,7 @@
 				}
 			},
 			"response": {
-				"status": 200,
-				"headers": {
-					"Content-Type": "application/json; charset=utf-8"
-				}
+				"status": 201
 			}
 		},
 		{
@@ -2659,10 +2672,7 @@
 				}
 			},
 			"response": {
-				"status": 200,
-				"headers": {
-					"Content-Type": "application/json; charset=utf-8"
-				}
+				"status": 204
 			}
 		},
 		{
@@ -2687,7 +2697,35 @@
 							"timestamp": "2024-05-19T11:47:41Z",
 							"isCancelled": false,
 							"isActive": true,
-							"sequenceCount": 1
+							"shipFromLocation": {
+								"identifierBySupplier": "TERM",
+								"nameLines": [
+									"TermName"
+								],
+								"address": {
+									"addressLines": [
+										"Term Road 1"
+									],
+									"city": "CITY 2",
+									"postalCode": "34567",
+									"countryCode": "SE"
+								}
+							},
+							"shipToLocation": {
+								"identifierBySupplier": "DEST1",
+								"nameLines": [
+									"CustomerName"
+								],
+								"address": {
+									"addressLines": [
+										"Customer Road 1"
+									],
+									"city": "CITY",
+									"postalCode": "23456",
+									"countryCode": "BE"
+								}
+							},
+							"lineItemCount": 1
 						}
 					]
 				}
@@ -2711,118 +2749,112 @@
 					"timestamp": "2024-05-19T11:47:41Z",
 					"isCancelled": false,
 					"isActive": true,
-					"sequences": [
+					"supplierParty": {
+						"identifierBySupplier": "MILL",
+						"nameLines": [
+							"Company",
+							"MillName"
+						],
+						"address": {
+							"addressLines": [
+								"Mill Road 1"
+							],
+							"city": "CITY",
+							"postalCode": "12345",
+							"countryCode": "SE"
+						}
+					},
+					"buyerParty": {
+						"identifierBySupplier": "Buyer",
+						"nameLines": [
+							"BuyerName"
+						],
+						"address": {
+							"addressLines": [
+								"Buyer Road 1"
+							],
+							"city": "CITY",
+							"postalCode": "23456",
+							"countryCode": "BE"
+						}
+					},
+					"deliveryLegs": [
 						{
 							"number": 1,
-							"isCancelled": false,
-							"supplierParty": {
-								"identifierBySupplier": "MILL",
+							"shipFromLocation": {
+								"identifierBySupplier": "TERM",
 								"nameLines": [
-									"Company",
-									"MillName"
+									"TermName"
 								],
 								"address": {
 									"addressLines": [
-										"Mill Road 1"
+										"Term Road 1"
 									],
-									"city": "CITY",
-									"postalCode": "12345",
+									"city": "CITY 2",
+									"postalCode": "34567",
 									"countryCode": "SE"
 								}
 							},
-							"buyerParty": {
-								"identifierBySupplier": "Buyer",
+							"shipToLocation": {
+								"identifierBySupplier": "DEST1",
 								"nameLines": [
-									"BuyerName"
+									"CustomerName"
 								],
 								"address": {
 									"addressLines": [
-										"Buyer Road 1"
+										"Customer Road 1"
 									],
 									"city": "CITY",
 									"postalCode": "23456",
 									"countryCode": "BE"
 								}
 							},
-							"deliveryLegs": [
+							"termsOfDelivery": {
+								"incoterms": {
+									"location": "Destination",
+									"code": "DAP",
+									"version": "2020"
+								}
+							},
+							"mainCarrierParty": {
+								"identifierBySupplier": "CARRIER"
+							},
+							"requestedArrivalDateTime": "2024-05-24T10:00",
+							"transport": {
+								"modeType": "Road"
+							}
+						}
+					],
+					"lineItems": [
+						{
+							"number": 1,
+							"supplierOrderNumber": "ABCD-476408",
+							"supplierOrderLineItemNumber": 1,
+							"callOffNumber": "123456SE",
+							"callOffLineItemNumber": 1,
+							"quantities": [
 								{
-									"number": 1,
-									"shipFromLocation": {
-										"identifierBySupplier": "TERM",
-										"nameLines": [
-											"TermName"
-										],
-										"address": {
-											"addressLines": [
-												"Term Road 1"
-											],
-											"city": "CITY 2",
-											"postalCode": "34567",
-											"countryCode": "SE"
-										}
-									},
-									"shipToLocation": {
-										"identifierBySupplier": "DEST1",
-										"nameLines": [
-											"CustomerName"
-										],
-										"address": {
-											"addressLines": [
-												"Customer Road 1"
-											],
-											"city": "CITY",
-											"postalCode": "23456",
-											"countryCode": "BE"
-										}
-									},
-									"termsOfDelivery": {
-										"incoterms": {
-											"location": "Destination",
-											"code": "DAP",
-											"version": "2020"
-										}
-									},
-									"mainCarrierParty": {
-										"identifierBySupplier": "CARRIER"
-									},
-									"requestedArrivalDateTime": "2024-05-24T10:00",
-									"transport": {
-										"modeType": "Road"
-									}
+									"context": "Instructed",
+									"type": "Count",
+									"value": 9,
+									"uom": "ReelPackage"
+								},
+								{
+									"context": "Instructed",
+									"type": "GrossWeight",
+									"value": 18000,
+									"uom": "Kilogram"
 								}
 							],
-							"lineItems": [
+							"loadingCharacteristics": [
 								{
-									"number": 1,
-									"supplierOrderNumber": "ABCD-476408",
-									"supplierOrderLineItemNumber": 1,
-									"callOffNumber": "123456SE",
-									"callOffLineItemNumber": 1,
-									"quantities": [
-										{
-											"context": "Instructed",
-											"type": "Count",
-											"value": 9,
-											"uom": "ReelPackage"
-										},
-										{
-											"context": "Instructed",
-											"type": "GrossWeight",
-											"value": 18000,
-											"uom": "Kilogram"
-										}
-									],
-									"loadingCharacteristics": [
-										{
-											"type": "Standing",
-											"labelOrientation": "BackEndSide"
-										}
-									],
-									"unloadingCharacteristics": [
-										{
-											"text": "GBUNREAR*unloading from back of vehicle Book in - 72h before delivery"
-										}
-									]
+									"type": "Standing",
+									"labelOrientation": "BackEndSide"
+								}
+							],
+							"unloadingCharacteristics": [
+								{
+									"text": "GBUNREAR*unloading from back of vehicle Book in - 72h before delivery"
 								}
 							]
 						}
@@ -2834,8 +2866,8 @@
 			"providerState": "UC1_Interaction_9_of_Scenario_B",
 			"description": "UC1_Interaction 9 of Scenario B",
 			"request": {
-				"method": "POST",
-				"path": "/logistics-delivery-notes",
+				"method": "PUT",
+				"path": "/logistics-delivery-notes/fc190dd0-d239-40db-8196-ea72ae5b4841",
 				"headers": {
 					"Authorization": "Bearer a4f071c3-fe1f-4a45-9eae-07ddcb5bed26",
 					"Content-Type": "application/json"
@@ -2846,7 +2878,7 @@
 					"timestamp": "2024-05-23T12:26:16Z",
 					"isCancelled": false,
 					"isActive": true,
-					"shipmentStatus": "Departed",
+					"eventType": "Departed",
 					"deliveryLegs": [
 						{
 							"number": 1,
@@ -3290,10 +3322,7 @@
 				}
 			},
 			"response": {
-				"status": 200,
-				"headers": {
-					"Content-Type": "application/json; charset=utf-8"
-				}
+				"status": 201
 			}
 		},
 		{
@@ -3312,7 +3341,7 @@
 					"timestamp": "2024-05-23T12:26:16Z",
 					"isCancelled": false,
 					"isActive": true,
-					"shipmentStatus": "Departed",
+					"eventType": "Departed",
 					"deliveryLegs": [
 						{
 							"number": 1,
@@ -3756,10 +3785,7 @@
 				}
 			},
 			"response": {
-				"status": 200,
-				"headers": {
-					"Content-Type": "application/json; charset=utf-8"
-				}
+				"status": 204
 			}
 		},
 		{
@@ -3997,8 +4023,8 @@
 			"providerState": "UC2_Interaction_1_of_Scenario_B",
 			"description": "UC2_Interaction 1 of Scenario B (Report damage)",
 			"request": {
-				"method": "POST",
-				"path": "/logistics-inventory-changes",
+				"method": "PUT",
+				"path": "/logistics-inventory-changes/3a562400-da0e-48ef-986c-3e83dfe02063",
 				"headers": {
 					"Authorization": "Bearer a4f071c3-fe1f-4a45-9eae-07ddcb5bed26",
 					"Content-Type": "application/json"
@@ -4176,18 +4202,15 @@
 				}
 			},
 			"response": {
-				"status": 200,
-				"headers": {
-					"Content-Type": "application/json; charset=utf-8"
-				}
+				"status": 201
 			}
 		},
 		{
 			"providerState": "UC2_Interaction_2_of_Scenario_B",
 			"description": "UC2_Interaction 2 of Scenario B (Report refurbishment)",
 			"request": {
-				"method": "POST",
-				"path": "/logistics-inventory-changes",
+				"method": "PUT",
+				"path": "/logistics-inventory-changes/56f514f5-a21f-417c-8620-a891a12d7182",
 				"headers": {
 					"Authorization": "Bearer a4f071c3-fe1f-4a45-9eae-07ddcb5bed26",
 					"Content-Type": "application/json"
@@ -4300,10 +4323,7 @@
 				}
 			},
 			"response": {
-				"status": 200,
-				"headers": {
-					"Content-Type": "application/json; charset=utf-8"
-				}
+				"status": 201
 			}
 		}
 	]
