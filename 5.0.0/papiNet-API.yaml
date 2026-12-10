@@ -32,6 +32,11 @@ paths:
   #  GET /logistics-loading-instructions
   #  GET /logistics-loading-instructions/{logisticsLoadingInstructionId}
   #  PUT /logistics-loading-instructions/{logisticsLoadingInstructionId}
+  ## MASTER DATA (4) - DRAFT
+  #  GET /customer-articles
+  #  GET /customer-articles/{customerArticleId}
+  #  GET /seller-products
+  #  GET /seller-products/{sellerProductId}
 
   /supplier-orders:
     # GET /supplier-orders
@@ -1066,6 +1071,183 @@ paths:
           description: No Content, with no response body, when replaced successfully.
         "400":
           description: Bad Request        
+  ## MASTER DATA (4) - DRAFT based on the proposals in #332 and #343, see also #330
+  /customer-articles:
+    # GET /customer-articles
+    # None => ListOfMasterDataCustomerArticles
+    get:
+      summary: List `customer-articles`
+      description: Get a paginated list of all `customer-articles` (master data).
+      parameters:
+        - in: query
+          name: offset
+          description: The number of items to skip before starting to collect the result set.
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: limit
+          description: The maximum number of items to return. If the value exceeds the maximum, then the maximum value will be used.
+          required: false
+          schema:
+            type: integer
+            exclusiveMinimum: 0
+        - in: query
+          name: identifier
+          schema:
+            type: string
+            minLength: 1
+          required: false
+          description: filter based on `identifier` (string)
+        - in: query
+          name: timestamp
+          schema:
+            type: string
+            minLength: 1
+          required: false
+          description: filter based on `timestamp` (can contain an ISO 8601 interval)
+        - in: query
+          name: isActive
+          schema:
+            type: boolean
+          required: false
+          description: filter based on `isActive` (true|false)
+        - in: query
+          name: isFullyDefined
+          schema:
+            type: boolean
+          required: false
+          description: filter based on `isFullyDefined` (true|false)
+        - in: query
+          name: basedOnSellerProduct.identifierBySeller
+          schema:
+            type: string
+            minLength: 1
+          required: false
+          description: filter based on `basedOnSellerProduct.identifierBySeller`.
+        - in: query
+          name: customerParty.identifierBySupplier
+          schema:
+            type: string
+            minLength: 1
+          required: false
+          description: filter based on `customerParty.identifierBySupplier`.
+      responses:
+        "200":
+          description: OK, when items found and when no items found a response body with an empty collection.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListOfMasterDataCustomerArticles"
+        "400":
+          description: Bad Request
+  /customer-articles/{customerArticleId}:
+    # GET /customer-articles/{customerArticleId}
+    # None => MasterDataCustomerArticleById
+    get:
+      summary: Get a `customer-article`
+      description: Gets the details of a specific `customer-article` (master data).
+      parameters:
+        - in: path
+          name: customerArticleId
+          schema:
+            type: string
+            format: uuid
+          required: true
+          description: UUID of the `customer-article` to get
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MasterDataCustomerArticleById"
+        "404":
+          description: Not Found
+        "400":
+          description: Bad Request
+  /seller-products:
+    # GET /seller-products
+    # None => ListOfMasterDataSellerProducts
+    get:
+      summary: List `seller-products`
+      description: Get a paginated list of all `seller-products` (master data).
+      parameters:
+        - in: query
+          name: offset
+          description: The number of items to skip before starting to collect the result set.
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: limit
+          description: The maximum number of items to return. If the value exceeds the maximum, then the maximum value will be used.
+          required: false
+          schema:
+            type: integer
+            exclusiveMinimum: 0
+        - in: query
+          name: identifierBySeller
+          schema:
+            type: string
+            minLength: 1
+          required: false
+          description: filter based on `identifierBySeller` (string)
+        - in: query
+          name: timestamp
+          schema:
+            type: string
+            minLength: 1
+          required: false
+          description: filter based on `timestamp` (can contain an ISO 8601 interval)
+        - in: query
+          name: isActive
+          schema:
+            type: boolean
+          required: false
+          description: filter based on `isActive` (true|false)
+        - in: query
+          name: isFullyDefined
+          schema:
+            type: boolean
+          required: false
+          description: filter based on `isFullyDefined` (true|false)
+      responses:
+        "200":
+          description: OK, when items found and when no items found a response body with an empty collection.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListOfMasterDataSellerProducts"
+        "400":
+          description: Bad Request
+  /seller-products/{sellerProductId}:
+    # GET /seller-products/{sellerProductId}
+    # None => MasterDataSellerProductById
+    get:
+      summary: Get a `seller-product`
+      description: Gets the details of a specific `seller-product` (master data).
+      parameters:
+        - in: path
+          name: sellerProductId
+          schema:
+            type: string
+            format: uuid
+          required: true
+          description: UUID of the `seller-product` to get
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MasterDataSellerProductById"
+        "404":
+          description: Not Found
+        "400":
+          description: Bad Request
 components:
   schemas:
     # Re-usable schemas (5) in alphabetical order:
@@ -1504,7 +1686,7 @@ components:
       type: object
       unevaluatedProperties: false
       # And empty object is good enough for now :-)
-    # API endpoint schemas (13) in order of appearance:
+    # API endpoint schemas (17) in order of appearance:
     ListOfSupplierOrders:
       type: object
       unevaluatedProperties: false
@@ -6425,3 +6607,230 @@ components:
                                     - ThousandSquareFeet
                                     - ThousandSquareInches
                                     - Yard
+    # MASTER DATA schemas (4) - DRAFT.
+    # MasterDataCustomerArticleById is the proposal of #332, MasterDataSellerProductById the proposal of #343.
+    # The ListOf... schemas are derived from them following the other 5.0.0 list schemas.
+    ListOfMasterDataCustomerArticles:
+      type: object
+      unevaluatedProperties: false
+      required:
+        - count
+        - items
+      properties:
+        count:
+          type: integer
+          minimum: 0
+        items:
+          type: array
+          minItems: 0
+          items:
+            type: object
+            unevaluatedProperties: false
+            required:
+              - id
+              - identifier
+              - timestamp
+              - isActive
+              - isFullyDefined
+            properties:
+              id:
+                type: string
+                format: uuid
+              identifier:
+                description: The identifier defined by the customer or by the supplier.
+                type: string
+                minLength: 1
+              timestamp:
+                type: string
+                format: date-time
+                # UTC MUST be used!
+              isActive:
+                type: boolean
+              isFullyDefined:
+                description: If fully defined, then all needed properties are specified in master data for the customer article.
+                type: boolean
+              name:
+                type: string
+                minLength: 1
+              basedOnSellerProduct:
+                type: object
+                additionalProperties: false
+                required:
+                  - identifierBySeller
+                properties:
+                  identifierBySeller:
+                    description: The product identifier defined by the seller.
+                    type: string
+                    minLength: 1
+              customerParty:
+                $ref: "#/components/schemas/Party"
+        links:
+          $ref: "#/components/schemas/PaginationLinks"
+    MasterDataCustomerArticleById:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - identifier
+        - timestamp
+        - isActive
+        - isFullyDefined
+        - basedOnSellerProduct
+        - customerParty
+      oneOf:
+        - required:
+            - paperAndBoard
+        - required:
+            - pulp
+      properties:
+        id:
+          type: string
+          format: uuid
+        identifier:
+          description: The identifier defined by the customer or by the supplier.
+          type: string
+          minLength: 1
+        timestamp:
+          type: string
+          format: date-time
+          # UTC MUST be used!
+        isActive:
+          type: boolean
+        isFullyDefined:
+          description: If fully defined, then all needed properties are specified in master data for the customer article.
+          type: boolean
+        name:
+          type: string
+          minLength: 1
+        basedOnSellerProduct:
+          type: object
+          additionalProperties: false
+          required:
+            - identifierBySeller
+          properties:
+            identifierBySeller:
+              description: The product identifier defined by the seller.
+              type: string
+              minLength: 1
+            brandName:
+              type: string
+              minLength: 1
+            name:
+              type: string
+              minLength: 1
+        paperAndBoard:
+          $ref: "#/components/schemas/PaperAndBoard"
+        pulp:
+          $ref: "#/components/schemas/Pulp"
+        customerParty:
+          $ref: "#/components/schemas/Party"
+    ListOfMasterDataSellerProducts:
+      type: object
+      unevaluatedProperties: false
+      required:
+        - count
+        - items
+      properties:
+        count:
+          type: integer
+          minimum: 0
+        items:
+          type: array
+          minItems: 0
+          items:
+            type: object
+            unevaluatedProperties: false
+            required:
+              - id
+              - identifierBySeller
+              - timestamp
+              - isActive
+              - isFullyDefined
+            properties:
+              id:
+                type: string
+                format: uuid
+              identifierBySeller:
+                description: The product identifier defined by the seller.
+                type: string
+                minLength: 1
+              timestamp:
+                type: string
+                format: date-time
+                # UTC MUST be used!
+              isActive:
+                type: boolean
+              isFullyDefined:
+                description: Indicates whether the product is fully defined or not. If fully defined, then all needed properties are specified in master data for the seller product.
+                type: boolean
+              brandName:
+                type: string
+                minLength: 1
+              name:
+                type: string
+                minLength: 1
+        links:
+          $ref: "#/components/schemas/PaginationLinks"
+    MasterDataSellerProductById:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - identifierBySeller
+        - isFullyDefined
+        - timestamp
+        - isActive
+      oneOf:
+        - required:
+            - paperAndBoard
+        - required:
+            - pulp
+      properties:
+        id:
+          type: string
+          format: uuid
+        identifierBySeller:
+          description: The product identifier defined by the seller.
+          type: string
+          minLength: 1
+        isFullyDefined:
+          description: Indicates whether the product is fully defined or not. If fully defined, then all needed properties are specified in master data for the seller product.
+          type: boolean
+        timestamp:
+          type: string
+          format: date-time
+          # UTC MUST be used!
+        isActive:
+          type: boolean
+        brandName:
+          type: string
+          minLength: 1
+        name:
+          type: string
+          minLength: 1
+        classifications:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            additionalProperties: false
+            required:
+              - type
+              - value
+            properties:
+              type:
+                type: string
+                enum:
+                  - ExportHarmonisedSystemCode
+              value:
+                type: string
+                minLength: 1
+              countryCode:
+                type: string
+                minLength: 2
+                maxLength: 2
+                description: The (two-letter) value - e.g. "BE", "SE", ... - MUST exist in the ISO 3166-1 alpha-2 standard list. The `countryCode` is required when the `type` is `ExportHarmonisedSystemCode`.
+        paperAndBoard:
+          $ref: "#/components/schemas/PaperAndBoard"
+        pulp:
+          $ref: "#/components/schemas/Pulp"
