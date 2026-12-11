@@ -5385,16 +5385,17 @@ components:
                   type: object
                   unevaluatedProperties: false
                   required:
+                    - type
                     - value
-                    - uom
+                    - currency
                   properties:
                     type:
                       type: string
                       enum:
-                        - actual
-                        - contracted
-                        - estimated
-                        - planned
+                        - Actual
+                        - Contracted
+                        - Estimated
+                        - Planned
                     value:
                       type: number
                       exclusiveMinimum: 0
