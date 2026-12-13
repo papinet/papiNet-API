@@ -4714,6 +4714,7 @@ components:
                     type: boolean
                   damages:
                     type: array
+                    minItems: 1
                     items:
                       type: object
                       unevaluatedProperties: false
