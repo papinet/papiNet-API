@@ -5375,10 +5375,10 @@ components:
                 waitingTimeBeforeLoading:
                   type: string
                   format: duration
-                unLoadingTime:
+                unloadingTime:
                   type: string
                   format: duration
-                waitingTimeBeforeUnLoading:
+                waitingTimeBeforeUnloading:
                   type: string
                   format: duration  
                 costNetAmount:
