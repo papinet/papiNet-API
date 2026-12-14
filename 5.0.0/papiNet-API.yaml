@@ -4969,7 +4969,7 @@ components:
             - OnTime
             - Early
             - Delayed
-        scheduledDateTimeOfArrivalShipFromLocation:
+        scheduledArrivalToShipFromLocationDateTime:
           type: string
           minLength: 4
           description: |-
@@ -4978,7 +4978,7 @@ components:
             - 2023-08-16/2023-08-18
             - 2023-08-16T13:00/P2D
             - P2D/2023-08-18T13:00
-        estimatedDateTimeOfArrivalShipFromLocation:
+        estimatedArrivalToShipFromLocationDateTime:
           type: string
           minLength: 4
           description: |-
@@ -4987,11 +4987,11 @@ components:
             - 2023-08-16/2023-08-18
             - 2023-08-16T13:00/P2D
             - P2D/2023-08-18T13:00
-        actualDateTimeOfArrivalShipFromLocation:
+        actualArrivalToShipFromLocationDateTime:
           type: string
           minLength: 4
           description: It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone)
-        scheduledDateTimeOfArrivalShipToLocation:
+        scheduledArrivalToShipToLocationDateTime:
           type: string
           minLength: 4
           description: |-
@@ -5000,7 +5000,7 @@ components:
             - 2023-08-16/2023-08-18
             - 2023-08-16T13:00/P2D
             - P2D/2023-08-18T13:00
-        estimatedDateTimeOfArrivalShipToLocation:
+        estimatedArrivalToShipToLocationDateTime:
           type: string
           minLength: 4
           description: |-
@@ -5009,7 +5009,7 @@ components:
             - 2023-08-16/2023-08-18
             - 2023-08-16T13:00/P2D
             - P2D/2023-08-18T13:00
-        actualDateTimeOfArrivalShipToLocation:
+        actualArrivalToShipToLocationDateTime:
           type: string
           minLength: 4
           description: It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone)
