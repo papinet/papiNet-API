@@ -65,9 +65,10 @@ paths:
           name: timestamp
           schema:
             type: string
-            minLength: 1
+            pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z\/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$
+            example: 2026-12-12T08:00:00Z/2099-12-31T23:59:59Z
           required: false
-          description: filter based on `timestamp` (can contain an ISO 8601 interval)
+          description: filter based on `timestamp` containing an ISO 8601 date-time interval.
         - in: query
           name: isActive
           schema:
@@ -189,9 +190,10 @@ paths:
           name: timestamp
           schema:
             type: string
-            minLength: 1
+            pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z\/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$
+            example: 2026-12-12T08:00:00Z/2099-12-31T23:59:59Z
           required: false
-          description: filter based on `timestamp` (can contain an ISO 8601 interval)
+          description: filter based on `timestamp` containing an ISO 8601 date-time interval.
         - in: query
           name: eventType
           schema:
@@ -414,9 +416,10 @@ paths:
           name: timestamp
           schema:
             type: string
-            minLength: 1
+            pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z\/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$
+            example: 2026-12-12T08:00:00Z/2099-12-31T23:59:59Z
           required: false
-          description: filter based on `timestamp` (can contain an ISO 8601 interval)
+          description: filter based on `timestamp` containing an ISO 8601 date-time interval.
         - in: query
           name: isActive
           schema:
@@ -581,9 +584,10 @@ paths:
           name: timestamp
           schema:
             type: string
-            minLength: 1
+            pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z\/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$
+            example: 2026-12-12T08:00:00Z/2099-12-31T23:59:59Z
           required: false
-          description: filter based on `timestamp` (can contain an ISO 8601 interval)
+          description: filter based on `timestamp` containing an ISO 8601 date-time interval.
         - in: query
           name: isActive
           schema:
@@ -697,9 +701,10 @@ paths:
           name: timestamp
           schema:
             type: string
-            minLength: 1
+            pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z\/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$
+            example: 2026-12-12T08:00:00Z/2099-12-31T23:59:59Z
           required: false
-          description: filter based on `timestamp` (can contain an ISO 8601 interval)
+          description: filter based on `timestamp` containing an ISO 8601 date-time interval.
         - in: query
           name: isActive
           schema:
@@ -903,9 +908,10 @@ paths:
           name: timestamp
           schema:
             type: string
-            minLength: 1
+            pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z\/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$
+            example: 2026-12-12T08:00:00Z/2099-12-31T23:59:59Z
           required: false
-          description: filter based on `timestamp` (can contain an ISO 8601 interval)
+          description: filter based on `timestamp` containing an ISO 8601 date-time interval.
         - in: query
           name: isActive
           schema:
@@ -1567,7 +1573,9 @@ components:
               timestamp:
                 type: string
                 format: date-time
-                # UTC MUST be used!
+                pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+                description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+                example: 2026-12-11T13:20:00Z
               isCancelled:
                 type: boolean
               isActive:
@@ -1608,7 +1616,9 @@ components:
         timestamp:
           type: string
           format: date-time
-          # UTC MUST be used!
+          pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+          description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+          example: 2026-12-11T13:20:00Z
         isCancelled:
           type: boolean
         isActive:
@@ -2096,7 +2106,9 @@ components:
               timestamp:
                 type: string
                 format: date-time
-                # UTC MUST be used!
+                pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+                description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+                example: 2026-12-11T13:20:00Z
               isCancelled:
                 type: boolean
               isActive:
@@ -2200,7 +2212,9 @@ components:
         timestamp:
           type: string
           format: date-time
-          # UTC MUST be used!
+          pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+          description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+          example: 2026-12-11T13:20:00Z
         isCancelled:
           type: boolean
         isActive:
@@ -3030,7 +3044,9 @@ components:
         timestamp:
           type: string
           format: date-time
-          # UTC MUST be used!
+          pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+          description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+          example: 2026-12-11T13:20:00Z
         isCancelled:
           type: boolean
         isActive:
@@ -3056,7 +3072,9 @@ components:
         deliveryNoteTimestamp:
           type: string
           format: date-time
-          # UTC MUST be used!
+          pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+          description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+          example: 2026-12-11T13:20:00Z
         actualArrivalDateTime:
           type: string
           pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$
@@ -3424,7 +3442,9 @@ components:
               timestamp:
                 type: string
                 format: date-time
-                # UTC MUST be used!
+                pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+                description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+                example: 2026-12-11T13:20:00Z
               isCancelled:
                 type: boolean
               isActive:
@@ -3521,7 +3541,9 @@ components:
         timestamp:
           type: string
           format: date-time
-          # UTC MUST be used!
+          pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+          description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+          example: 2026-12-11T13:20:00Z
         isCancelled:
           type: boolean
         isActive:
@@ -4401,7 +4423,9 @@ components:
               timestamp:
                 type: string
                 format: date-time
-                # UTC MUST be used!       
+                pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+                description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+                example: 2026-12-11T13:20:00Z      
               isActive:
                 type: boolean
               logisticsSupplierParty:
@@ -4505,7 +4529,9 @@ components:
         timestamp:
           type: string
           format: date-time
-          # UTC MUST be used!    
+          pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+          description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+          example: 2026-12-11T13:20:00Z   
         isActive:
           type: boolean
         logisticsSupplierParty:
@@ -4814,7 +4840,9 @@ components:
               timestamp:
                 type: string
                 format: date-time
-                # UTC MUST be used!
+                pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+                description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+                example: 2026-12-11T13:20:00Z
               isCancelled:
                 type: boolean
               isActive:
@@ -4908,7 +4936,9 @@ components:
         timestamp:
           type: string
           format: date-time
-          # UTC MUST be used!
+          pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+          description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+          example: 2026-12-11T13:20:00Z
         isActive:
           type: boolean
         isCancelled:
@@ -5323,7 +5353,9 @@ components:
             timestamp:
               type: string
               format: date-time
-              # UTC MUST be used!
+              pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+              description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+              example: 2026-12-11T13:20:00Z
             type:
               type: string
               enum:
@@ -5519,7 +5551,9 @@ components:
               timestamp:
                 type: string
                 format: date-time
-                # UTC MUST be used!
+                pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+                description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+                example: 2026-12-11T13:20:00Z
               isCancelled:
                 type: boolean
               isActive:
@@ -5619,7 +5653,9 @@ components:
         timestamp:
           type: string
           format: date-time
-          # UTC MUST be used!
+          pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+          description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+          example: 2026-12-11T13:20:00Z
         isCancelled:
           type: boolean
         isActive:
