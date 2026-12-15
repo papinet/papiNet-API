@@ -1835,14 +1835,14 @@ components:
                                   type:
                                     type: string
                                     enum:
-                                      - ContainerID
-                                      - CassetteID
+                                      - ContainerId
+                                      - CassetteId
                                       - ISO6346ContainerNumber
                                       - LicencePlateNumber
-                                      - RailCarID
-                                      - RFTagSerialNumber
+                                      - RailCarId
+                                      - RfidTagSerialNumber
                                       - SealNumber
-                                      - VesselUnitID
+                                      - VesselUnitId
                                   value:
                                     type: string
                                     minLength: 1
@@ -1969,14 +1969,14 @@ components:
                                         type:
                                           type: string
                                           enum:
-                                            - ContainerID
-                                            - CassetteID
+                                            - ContainerId
+                                            - CassetteId
                                             - ISO6346ContainerNumber
                                             - LicencePlateNumber
-                                            - RailCarID
-                                            - RFTagSerialNumber
+                                            - RailCarId
+                                            - RfidTagSerialNumber
                                             - SealNumber
-                                            - VesselUnitID
+                                            - VesselUnitId
                                         value:
                                           type: string
                                           minLength: 1
@@ -2380,14 +2380,14 @@ components:
                             type:
                               type: string
                               enum:
-                                - ContainerID
-                                - CassetteID
+                                - ContainerId
+                                - CassetteId
                                 - ISO6346ContainerNumber
                                 - LicencePlateNumber
-                                - RailCarID
-                                - RFTagSerialNumber
+                                - RailCarId
+                                - RfidTagSerialNumber
                                 - SealNumber
-                                - VesselUnitID
+                                - VesselUnitId
                             value:
                               type: string
                               minLength: 1
@@ -2514,14 +2514,14 @@ components:
                                   type:
                                     type: string
                                     enum:
-                                      - ContainerID
-                                      - CassetteID
+                                      - ContainerId
+                                      - CassetteId
                                       - ISO6346ContainerNumber
                                       - LicencePlateNumber
-                                      - RailCarID
-                                      - RFTagSerialNumber
+                                      - RailCarId
+                                      - RfidTagSerialNumber
                                       - SealNumber
-                                      - VesselUnitID
+                                      - VesselUnitId
                                   value:
                                     type: string
                                     minLength: 1
@@ -3757,14 +3757,14 @@ components:
                             type:
                               type: string
                               enum:
-                                - ContainerID
-                                - CassetteID
+                                - ContainerId
+                                - CassetteId
                                 - ISO6346ContainerNumber
                                 - LicencePlateNumber
-                                - RailCarID
-                                - RFTagSerialNumber
+                                - RailCarId
+                                - RfidTagSerialNumber
                                 - SealNumber
-                                - VesselUnitID
+                                - VesselUnitId
                             value:
                               type: string
                               minLength: 1
@@ -3891,14 +3891,14 @@ components:
                                   type:
                                     type: string
                                     enum:
-                                      - ContainerID
-                                      - CassetteID
+                                      - ContainerId
+                                      - CassetteId
                                       - ISO6346ContainerNumber
                                       - LicencePlateNumber
-                                      - RailCarID
-                                      - RFTagSerialNumber
+                                      - RailCarId
+                                      - RfidTagSerialNumber
                                       - SealNumber
-                                      - VesselUnitID
+                                      - VesselUnitId
                                   value:
                                     type: string
                                     minLength: 1
@@ -5015,14 +5015,14 @@ components:
                       type:
                         type: string
                         enum:
-                          - ContainerID
-                          - CassetteID
+                          - ContainerId
+                          - CassetteId
                           - ISO6346ContainerNumber
                           - LicencePlateNumber
-                          - RailCarID
-                          - RFTagSerialNumber
+                          - RailCarId
+                          - RfidTagSerialNumber
                           - SealNumber
-                          - VesselUnitID
+                          - VesselUnitId
                       value:
                         type: string
                         minLength: 1
@@ -5149,14 +5149,14 @@ components:
                             type:
                               type: string
                               enum:
-                                - ContainerID
-                                - CassetteID
+                                - ContainerId
+                                - CassetteId
                                 - ISO6346ContainerNumber
                                 - LicencePlateNumber
-                                - RailCarID
-                                - RFTagSerialNumber
+                                - RailCarId
+                                - RfidTagSerialNumber
                                 - SealNumber
-                                - VesselUnitID
+                                - VesselUnitId
                             value:
                               type: string
                               minLength: 1
@@ -5856,14 +5856,14 @@ components:
                             type:
                               type: string
                               enum:
-                                - ContainerID
-                                - CassetteID
+                                - ContainerId
+                                - CassetteId
                                 - ISO6346ContainerNumber
                                 - LicencePlateNumber
-                                - RailCarID
-                                - RFTagSerialNumber
+                                - RailCarId
+                                - RfidTagSerialNumber
                                 - SealNumber
-                                - VesselUnitID
+                                - VesselUnitId
                             value:
                               type: string
                               minLength: 1
@@ -5990,14 +5990,14 @@ components:
                                   type:
                                     type: string
                                     enum:
-                                      - ContainerID
-                                      - CassetteID
+                                      - ContainerId
+                                      - CassetteId
                                       - ISO6346ContainerNumber
                                       - LicencePlateNumber
-                                      - RailCarID
-                                      - RFTagSerialNumber
+                                      - RailCarId
+                                      - RfidTagSerialNumber
                                       - SealNumber
-                                      - VesselUnitID
+                                      - VesselUnitId
                                   value:
                                     type: string
                                     minLength: 1
