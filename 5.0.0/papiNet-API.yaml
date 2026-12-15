@@ -1767,31 +1767,28 @@ components:
                       $ref: "#/components/schemas/Party"
                     estimatedLoadingDateTime:
                       type: string
-                      minLength: 4
-                      description: |-
-                        It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                        - 2023-08-16T13:00/2023-08-18T13:00
-                        - 2023-08-16/2023-08-18
-                        - 2023-08-16T13:00/P2D
-                        - P2D/2023-08-18T13:00
+                      pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+                      description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+                      examples:
+                        - 2026-12-11T13:20
+                        - 2026-12-11T13:20/2026-12-12T15:30
+                        - 2026-12-11/2026-12-12
                     estimatedDepartureDateTime:
                       type: string
-                      minLength: 4
-                      description: |-
-                        It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                        - 2023-08-16T13:00/2023-08-18T13:00
-                        - 2023-08-16/2023-08-18
-                        - 2023-08-16T13:00/P2D
-                        - P2D/2023-08-18T13:00
+                      pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+                      description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+                      examples:
+                        - 2026-12-11T13:20
+                        - 2026-12-11T13:20/2026-12-12T15:30
+                        - 2026-12-11/2026-12-12
                     estimatedArrivalDateTime:
                       type: string
-                      minLength: 4
-                      description: |-
-                        It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                        - 2023-08-16T13:00/2023-08-18T13:00
-                        - 2023-08-16/2023-08-18
-                        - 2023-08-16T13:00/P2D
-                        - P2D/2023-08-18T13:00
+                      pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+                      description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+                      examples:
+                        - 2026-12-11T13:20
+                        - 2026-12-11T13:20/2026-12-12T15:30
+                        - 2026-12-11/2026-12-12
                     transport:
                       type: object
                       unevaluatedProperties: false
@@ -2176,10 +2173,13 @@ components:
                       description: The party identifier of the assigning party defined by the _Supplier_.
                     dateTime:
                       type: string
-                      minLength: 4
+                      pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(.\d+)?)?Z?)?$
                       description: |
-                        The dateTime when the referenced item was created or updated. 
-                        It MUST be local or UTC date-time expressed in ISO 8601
+                        The date time expressed in ISO 8601, when the referenced item was created or updated. Allowing other date time formats than timestamps to also support referenced items added manually.
+                      examples:
+                        - 2026-12-11T13:20:00Z
+                        - 2026-12-11T13:20
+                        - 2026-12-11
                     lineItemNumber:
                       type: integer
                       minimum: 0
@@ -2276,10 +2276,13 @@ components:
                 description: The party identifier of the assigning party defined by the _Supplier_.
               dateTime:
                 type: string
-                minLength: 4
+                pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(.\d+)?)?Z?)?$
                 description: |
-                  The dateTime when the referenced item was created or updated. 
-                  It MUST be local or UTC date-time expressed in ISO 8601
+                  The date time expressed in ISO 8601, when the referenced item was created or updated. Allowing other date time formats than timestamps to also support referenced items added manually.
+                examples:
+                  - 2026-12-11T13:20:00Z
+                  - 2026-12-11T13:20
+                  - 2026-12-11
               lineItemNumber:
                 type: integer
                 minimum: 0
@@ -2306,41 +2309,38 @@ components:
                 $ref: "#/components/schemas/Party"
               estimatedLoadingDateTime:
                 type: string
-                minLength: 4
-                description: |-
-                  It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                  - 2023-08-16T13:00/2023-08-18T13:00
-                  - 2023-08-16/2023-08-18
-                  - 2023-08-16T13:00/P2D
-                  - P2D/2023-08-18T13:00
+                pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+                description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+                examples:
+                  - 2026-12-11T13:20
+                  - 2026-12-11T13:20/2026-12-12T15:30
+                  - 2026-12-11/2026-12-12
               actualLoadingDateTime:
                 type: string
-                minLength: 4
-                description: |-
-                  It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone).
+                pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$
+                description: It MUST be a local-date-time expressed in ISO 8601 without a time zone.
+                example: 2026-12-11T13:20
               estimatedDepartureDateTime:
                 type: string
-                minLength: 4
-                description: |-
-                  It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                  - 2023-08-16T13:00/2023-08-18T13:00
-                  - 2023-08-16/2023-08-18
-                  - 2023-08-16T13:00/P2D
-                  - P2D/2023-08-18T13:00
+                pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+                description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+                examples:
+                  - 2026-12-11T13:20
+                  - 2026-12-11T13:20/2026-12-12T15:30
+                  - 2026-12-11/2026-12-12
               actualDepartureDateTime:
                 type: string
-                minLength: 4
-                description: |-
-                  It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone).
+                pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$
+                description: It MUST be a local-date-time expressed in ISO 8601 without a time zone.
+                example: 2026-12-11T13:20
               estimatedArrivalDateTime:
                 type: string
-                minLength: 4
-                description: |-
-                  It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                  - 2023-08-16T13:00/2023-08-18T13:00
-                  - 2023-08-16/2023-08-18
-                  - 2023-08-16T13:00/P2D
-                  - P2D/2023-08-18T13:00
+                pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+                description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+                examples:
+                  - 2026-12-11T13:20
+                  - 2026-12-11T13:20/2026-12-12T15:30
+                  - 2026-12-11/2026-12-12
               transport:
                 type: object
                 unevaluatedProperties: false
@@ -3507,10 +3507,13 @@ components:
                       description: The party identifier of the assigning party defined by the _Supplier_.
                     dateTime:
                       type: string
-                      minLength: 4
+                      pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(.\d+)?)?Z?)?$
                       description: |
-                        The dateTime when the referenced item was created or updated. 
-                        It MUST be local or UTC date-time expressed in ISO 8601
+                        The date time expressed in ISO 8601, when the referenced item was created or updated. Allowing other date time formats than timestamps to also support referenced items added manually.
+                      examples:
+                        - 2026-12-11T13:20:00Z
+                        - 2026-12-11T13:20
+                        - 2026-12-11
                     lineItemNumber:
                       type: integer
                       minimum: 0
@@ -3600,10 +3603,13 @@ components:
                 description: The party identifier of the assigning party defined by the _Supplier_.
               dateTime:
                 type: string
-                minLength: 4
+                pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(.\d+)?)?Z?)?$
                 description: |
-                  The dateTime when the referenced item was created or updated. 
-                  It MUST be local or UTC date-time expressed in ISO 8601
+                  The date time expressed in ISO 8601, when the referenced item was created or updated. Allowing other date time formats than timestamps to also support referenced items added manually.
+                examples:
+                  - 2026-12-11T13:20:00Z
+                  - 2026-12-11T13:20
+                  - 2026-12-11
               lineItemNumber:
                 type: integer
                 minimum: 0
@@ -3701,31 +3707,28 @@ components:
                 minLength: 1
               requestedLoadingDateTime:
                 type: string
-                minLength: 4
-                description: |-
-                  It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                  - 2023-08-16T13:00/2023-08-18T13:00
-                  - 2023-08-16/2023-08-18
-                  - 2023-08-16T13:00/P2D
-                  - P2D/2023-08-18T13:00
+                pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+                description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+                examples:
+                  - 2026-12-11T13:20
+                  - 2026-12-11T13:20/2026-12-12T15:30
+                  - 2026-12-11/2026-12-12
               requestedDepartureDateTime:
                 type: string
-                minLength: 4
-                description: |-
-                  It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                  - 2023-08-16T13:00/2023-08-18T13:00
-                  - 2023-08-16/2023-08-18
-                  - 2023-08-16T13:00/P2D
-                  - P2D/2023-08-18T13:00
+                pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+                description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+                examples:
+                  - 2026-12-11T13:20
+                  - 2026-12-11T13:20/2026-12-12T15:30
+                  - 2026-12-11/2026-12-12
               requestedArrivalDateTime:
                 type: string
-                minLength: 4
-                description: |-
-                  It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                  - 2023-08-16T13:00/2023-08-18T13:00
-                  - 2023-08-16/2023-08-18
-                  - 2023-08-16T13:00/P2D
-                  - P2D/2023-08-18T13:00
+                pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+                description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+                examples:
+                  - 2026-12-11T13:20
+                  - 2026-12-11T13:20/2026-12-12T15:30
+                  - 2026-12-11/2026-12-12
               transport:
                 type: object
                 unevaluatedProperties: false
@@ -4903,10 +4906,13 @@ components:
                       description: The party identifier of the assigning party defined by the _Supplier_.
                     dateTime:
                       type: string
-                      minLength: 4
+                      pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(.\d+)?)?Z?)?$
                       description: |
-                        The dateTime when the referenced item was created or updated. 
-                        It MUST be local or UTC date-time expressed in ISO 8601
+                        The date time expressed in ISO 8601, when the referenced item was created or updated. Allowing other date time formats than timestamps to also support referenced items added manually.
+                      examples:
+                        - 2026-12-11T13:20:00Z
+                        - 2026-12-11T13:20
+                        - 2026-12-11
                     lineItemNumber:
                       type: integer
                       minimum: 0
@@ -5450,10 +5456,13 @@ components:
                     description: The party identifier of the assigning party defined by the _Supplier_.
                   dateTime:
                     type: string
-                    minLength: 4
+                    pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(.\d+)?)?Z?)?$
                     description: |
-                      The dateTime when the referenced item was created or updated. 
-                      It MUST be local or UTC date-time expressed in ISO 8601
+                      The date time expressed in ISO 8601, when the referenced item was created or updated. Allowing other date time formats than timestamps to also support referenced items added manually.
+                    examples:
+                      - 2026-12-11T13:20:00Z
+                      - 2026-12-11T13:20
+                      - 2026-12-11
                   lineItemNumber:
                     type: integer
                     minimum: 0
@@ -5472,48 +5481,46 @@ components:
                 - Delayed
             scheduledArrivalToShipFromLocationDateTime:
               type: string
-              minLength: 4
-              description: |-
-                It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                - 2023-08-16T13:00/2023-08-18T13:00
-                - 2023-08-16/2023-08-18
-                - 2023-08-16T13:00/P2D
-                - P2D/2023-08-18T13:00
+              pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+              description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+              examples:
+                - 2026-12-11T13:20
+                - 2026-12-11T13:20/2026-12-12T15:30
+                - 2026-12-11/2026-12-12
             estimatedArrivalToShipFromLocationDateTime:
               type: string
-              minLength: 4
-              description: |-
-                It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                - 2023-08-16T13:00/2023-08-18T13:00
-                - 2023-08-16/2023-08-18
-                - 2023-08-16T13:00/P2D
-                - P2D/2023-08-18T13:00
+              pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+              description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+              examples:
+                - 2026-12-11T13:20
+                - 2026-12-11T13:20/2026-12-12T15:30
+                - 2026-12-11/2026-12-12
             actualArrivalToShipFromLocationDateTime:
               type: string
-              minLength: 4
-              description: It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone)
+              pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$
+              description: It MUST be a local-date-time expressed in ISO 8601 without a time zone.
+              example: 2026-12-11T13:20
             scheduledArrivalToShipToLocationDateTime:
               type: string
-              minLength: 4
-              description: |-
-                It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                - 2023-08-16T13:00/2023-08-18T13:00
-                - 2023-08-16/2023-08-18
-                - 2023-08-16T13:00/P2D
-                - P2D/2023-08-18T13:00
+              pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+              description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+              examples:
+                - 2026-12-11T13:20
+                - 2026-12-11T13:20/2026-12-12T15:30
+                - 2026-12-11/2026-12-12
             estimatedArrivalToShipToLocationDateTime:
               type: string
-              minLength: 4
-              description: |-
-                It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                - 2023-08-16T13:00/2023-08-18T13:00
-                - 2023-08-16/2023-08-18
-                - 2023-08-16T13:00/P2D
-                - P2D/2023-08-18T13:00
+              pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+              description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+              examples:
+                - 2026-12-11T13:20
+                - 2026-12-11T13:20/2026-12-12T15:30
+                - 2026-12-11/2026-12-12
             actualArrivalToShipToLocationDateTime:
               type: string
-              minLength: 4
-              description: It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone)
+              pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$
+              description: It MUST be a local-date-time expressed in ISO 8601 without a time zone.
+              example: 2026-12-11T13:20
         resourceMetaData:
           $ref: "#/components/schemas/ResourceMetaData"
     ListOfLogisticsLoadingInstructions:
@@ -5617,10 +5624,13 @@ components:
                       description: The party identifier of the assigning party defined by the _Supplier_.
                     dateTime:
                       type: string
-                      minLength: 4
+                      pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(.\d+)?)?Z?)?$
                       description: |
-                        The dateTime when the referenced item was created or updated. 
-                        It MUST be local or UTC date-time expressed in ISO 8601
+                        The date time expressed in ISO 8601, when the referenced item was created or updated. Allowing other date time formats than timestamps to also support referenced items added manually.
+                      examples:
+                        - 2026-12-11T13:20:00Z
+                        - 2026-12-11T13:20
+                        - 2026-12-11
                     lineItemNumber:
                       type: integer
                       minimum: 0
@@ -5713,10 +5723,13 @@ components:
                 description: The party identifier of the assigning party defined by the _Supplier_.
               dateTime:
                 type: string
-                minLength: 4
+                pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(.\d+)?)?Z?)?$
                 description: |
-                  The dateTime when the referenced item was created or updated. 
-                  It MUST be local or UTC date-time expressed in ISO 8601
+                  The date time expressed in ISO 8601, when the referenced item was created or updated. Allowing other date time formats than timestamps to also support referenced items added manually.
+                examples:
+                  - 2026-12-11T13:20:00Z
+                  - 2026-12-11T13:20
+                  - 2026-12-11
               lineItemNumber:
                 type: integer
                 minimum: 0
@@ -5814,31 +5827,28 @@ components:
                 minLength: 1
               requestedLoadingDateTime:
                 type: string
-                minLength: 4
-                description: |-
-                  It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                  - 2023-08-16T13:00/2023-08-18T13:00
-                  - 2023-08-16/2023-08-18
-                  - 2023-08-16T13:00/P2D
-                  - P2D/2023-08-18T13:00
+                pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+                description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+                examples:
+                  - 2026-12-11T13:20
+                  - 2026-12-11T13:20/2026-12-12T15:30
+                  - 2026-12-11/2026-12-12
               requestedDepartureDateTime:
                 type: string
-                minLength: 4
-                description: |-
-                  It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                  - 2023-08-16T13:00/2023-08-18T13:00
-                  - 2023-08-16/2023-08-18
-                  - 2023-08-16T13:00/P2D
-                  - P2D/2023-08-18T13:00
+                pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+                description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+                examples:
+                  - 2026-12-11T13:20
+                  - 2026-12-11T13:20/2026-12-12T15:30
+                  - 2026-12-11/2026-12-12
               requestedArrivalDateTime:
                 type: string
-                minLength: 4
-                description: |-
-                  It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                  - 2023-08-16T13:00/2023-08-18T13:00
-                  - 2023-08-16/2023-08-18
-                  - 2023-08-16T13:00/P2D
-                  - P2D/2023-08-18T13:00
+                pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+                description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+                examples:
+                  - 2026-12-11T13:20
+                  - 2026-12-11T13:20/2026-12-12T15:30
+                  - 2026-12-11/2026-12-12
               transport:
                 type: object
                 unevaluatedProperties: false
