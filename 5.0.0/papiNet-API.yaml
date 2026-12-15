@@ -4891,169 +4891,6 @@ components:
           $ref: "#/components/schemas/Party"
         carrierParty:
           $ref: "#/components/schemas/Party"
-        references:
-          type: array
-          minItems: 1
-          items:
-            type: object
-            unevaluatedProperties: false
-            required:
-              - type
-              - assignedBy
-            anyOf:
-              - required:
-                  - id
-              - required:
-                  - number
-                  - assigningPartyIdentifierBySupplier
-            dependentRequired:
-              number:
-                - assigningPartyIdentifierBySupplier
-            properties:
-              type:
-                description: The type of the referenced item.
-                type: string
-                enum:
-                  - DeliveryNote
-                  - DeliveryInstruction
-                  - LoadingInstruction
-                  - Shipment
-              assignedBy:
-                description: The business role of the assigning party.
-                type: string
-                enum:
-                  - Forwarder
-                  - Supplier
-                  - WarehouseOperator
-              id:
-                type: string
-                format: uuid
-                description: The uuid of the referenced item given by the assigning party.
-              number:
-                type: string
-                minLength: 1
-                description: The identifier of the referenced item given by the assigning party.
-              assigningPartyIdentifierBySupplier:
-                type: string
-                minLength: 1
-                description: The party identifier of the assigning party defined by the _Supplier_.
-              dateTime:
-                type: string
-                minLength: 4
-                description: |
-                  The dateTime when the referenced item was created or updated. 
-                  It MUST be local or UTC date-time expressed in ISO 8601
-              lineItemNumber:
-                type: integer
-                minimum: 0
-                description: A line item number in the referenced item.
-        statusArrivalShipFromLocation:
-          type: string
-          enum:
-            - OnTime
-            - Early
-            - Delayed
-        statusArrivalShipToLocation:
-          type: string
-          enum:
-            - OnTime
-            - Early
-            - Delayed
-        scheduledArrivalToShipFromLocationDateTime:
-          type: string
-          minLength: 4
-          description: |-
-            It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-            - 2023-08-16T13:00/2023-08-18T13:00
-            - 2023-08-16/2023-08-18
-            - 2023-08-16T13:00/P2D
-            - P2D/2023-08-18T13:00
-        estimatedArrivalToShipFromLocationDateTime:
-          type: string
-          minLength: 4
-          description: |-
-            It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-            - 2023-08-16T13:00/2023-08-18T13:00
-            - 2023-08-16/2023-08-18
-            - 2023-08-16T13:00/P2D
-            - P2D/2023-08-18T13:00
-        actualArrivalToShipFromLocationDateTime:
-          type: string
-          minLength: 4
-          description: It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone)
-        scheduledArrivalToShipToLocationDateTime:
-          type: string
-          minLength: 4
-          description: |-
-            It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-            - 2023-08-16T13:00/2023-08-18T13:00
-            - 2023-08-16/2023-08-18
-            - 2023-08-16T13:00/P2D
-            - P2D/2023-08-18T13:00
-        estimatedArrivalToShipToLocationDateTime:
-          type: string
-          minLength: 4
-          description: |-
-            It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-            - 2023-08-16T13:00/2023-08-18T13:00
-            - 2023-08-16/2023-08-18
-            - 2023-08-16T13:00/P2D
-            - P2D/2023-08-18T13:00
-        actualArrivalToShipToLocationDateTime:
-          type: string
-          minLength: 4
-          description: It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone)
-        eventType:
-          type: string
-          enum:
-            - ArrivedAtShipFromLocation
-            - ArrivedAtShipToLocation
-            - Berthed
-            - Completed
-            - CostBasisCompleted
-            - CustomsInspected
-            - CustomsReleased
-            - DepartedToShipFromLocation
-            - DepartedToShipToLocation
-            - GatedInShipFromLocation
-            - GatedInShipToLocation
-            - GatedOutShipFromLocation
-            - GatedOutShipToLocation
-            - Incident
-            - LoadingStarted
-            - LoadingCompleted
-            - OnRouteToShipFromLocation
-            - OnRouteToShipToLocation
-            - Planned
-            - Scheduled
-            - Stuffed
-            - TrafficJam
-            - Unberthed
-            - UnloadingStarted
-            - UnloadingCompleted
-            - Unstuffed
-        eventTimestamp:
-          type: string
-          format: date-time
-          # UTC MUST be used!
-        eventLocation:
-          type: object
-          unevaluatedProperties: false
-          properties:
-            name:
-              type: string
-              minLength: 1
-            coordinatesWgs84:
-              type: object
-              unevaluatedProperties: false
-              required:
-                - latitude
-                - longitude
-              properties:
-                latitude:
-                  type: number
-                longitude:
-                  type: number
         transport:
           type: object
           unevaluatedProperties: false
@@ -5438,6 +5275,179 @@ components:
                             enum:
                               - KilogramCO2
                               - KilogramCO2e
+        latestEvent:
+          type: object
+          unevaluatedProperties: false
+          required:
+            - id
+            - timestamp
+            - type
+          properties:
+            id:
+              type: string
+              format: uuid
+            timestamp:
+              type: string
+              format: date-time
+              # UTC MUST be used!
+            type:
+              type: string
+              enum:
+                - ArrivedAtShipFromLocation
+                - ArrivedAtShipToLocation
+                - Berthed
+                - Completed
+                - CostBasisCompleted
+                - CustomsInspected
+                - CustomsReleased
+                - DepartedToShipFromLocation
+                - DepartedToShipToLocation
+                - GatedInShipFromLocation
+                - GatedInShipToLocation
+                - GatedOutShipFromLocation
+                - GatedOutShipToLocation
+                - Incident
+                - LoadingStarted
+                - LoadingCompleted
+                - OnRouteToShipFromLocation
+                - OnRouteToShipToLocation
+                - Planned
+                - Scheduled
+                - Stuffed
+                - TrafficJam
+                - Unberthed
+                - UnloadingStarted
+                - UnloadingCompleted
+                - Unstuffed
+            location:
+              type: object
+              unevaluatedProperties: false
+              properties:
+                name:
+                  type: string
+                  minLength: 1
+                coordinatesWgs84:
+                  type: object
+                  unevaluatedProperties: false
+                  required:
+                    - latitude
+                    - longitude
+                  properties:
+                    latitude:
+                      type: number
+                    longitude:
+                      type: number
+            references:
+              type: array
+              minItems: 1
+              items:
+                type: object
+                unevaluatedProperties: false
+                required:
+                  - type
+                  - assignedBy
+                anyOf:
+                  - required:
+                      - id
+                  - required:
+                      - number
+                      - assigningPartyIdentifierBySupplier
+                dependentRequired:
+                  number:
+                    - assigningPartyIdentifierBySupplier
+                properties:
+                  type:
+                    description: The type of the referenced item.
+                    type: string
+                    enum:
+                      - DeliveryNote
+                      - DeliveryInstruction
+                      - LoadingInstruction
+                  assignedBy:
+                    description: The business role of the assigning party.
+                    type: string
+                    enum:
+                      - Forwarder
+                      - Supplier
+                      - WarehouseOperator
+                  id:
+                    type: string
+                    format: uuid
+                    description: The uuid of the referenced item given by the assigning party.
+                  number:
+                    type: string
+                    minLength: 1
+                    description: The identifier of the referenced item given by the assigning party.
+                  assigningPartyIdentifierBySupplier:
+                    type: string
+                    minLength: 1
+                    description: The party identifier of the assigning party defined by the _Supplier_.
+                  dateTime:
+                    type: string
+                    minLength: 4
+                    description: |
+                      The dateTime when the referenced item was created or updated. 
+                      It MUST be local or UTC date-time expressed in ISO 8601
+                  lineItemNumber:
+                    type: integer
+                    minimum: 0
+                    description: A line item number in the referenced item.
+            statusArrivalShipFromLocation:
+              type: string
+              enum:
+                - OnTime
+                - Early
+                - Delayed
+            statusArrivalShipToLocation:
+              type: string
+              enum:
+                - OnTime
+                - Early
+                - Delayed
+            scheduledArrivalToShipFromLocationDateTime:
+              type: string
+              minLength: 4
+              description: |-
+                It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
+                - 2023-08-16T13:00/2023-08-18T13:00
+                - 2023-08-16/2023-08-18
+                - 2023-08-16T13:00/P2D
+                - P2D/2023-08-18T13:00
+            estimatedArrivalToShipFromLocationDateTime:
+              type: string
+              minLength: 4
+              description: |-
+                It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
+                - 2023-08-16T13:00/2023-08-18T13:00
+                - 2023-08-16/2023-08-18
+                - 2023-08-16T13:00/P2D
+                - P2D/2023-08-18T13:00
+            actualArrivalToShipFromLocationDateTime:
+              type: string
+              minLength: 4
+              description: It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone)
+            scheduledArrivalToShipToLocationDateTime:
+              type: string
+              minLength: 4
+              description: |-
+                It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
+                - 2023-08-16T13:00/2023-08-18T13:00
+                - 2023-08-16/2023-08-18
+                - 2023-08-16T13:00/P2D
+                - P2D/2023-08-18T13:00
+            estimatedArrivalToShipToLocationDateTime:
+              type: string
+              minLength: 4
+              description: |-
+                It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
+                - 2023-08-16T13:00/2023-08-18T13:00
+                - 2023-08-16/2023-08-18
+                - 2023-08-16T13:00/P2D
+                - P2D/2023-08-18T13:00
+            actualArrivalToShipToLocationDateTime:
+              type: string
+              minLength: 4
+              description: It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone)
     ListOfLogisticsLoadingInstructions:
       type: object
       unevaluatedProperties: false
