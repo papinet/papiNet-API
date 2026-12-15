@@ -38,22 +38,10 @@ paths:
     # None => ListOfSupplierOrders
     get:
       summary: List `supplier-orders`
-      description: Get a paginated list of all `supplier-orders`.
+      description: Get a paginated list of all `supplier-orders`. Results are sorted by id in ascending order.
       parameters:
-        - in: query
-          name: offset
-          description: The number of items to skip before starting to collect the result set.
-          required: false
-          schema:
-            type: integer
-            minimum: 0
-        - in: query
-          name: limit
-          description: The maximum number of items to return. If the value exceeds the maximum, then the maximum value will be used.
-          required: false
-          schema:
-            type: integer
-            exclusiveMinimum: 0
+        - $ref: "#/components/parameters/Offset"
+        - $ref: "#/components/parameters/Limit"
         - in: query
           name: number
           schema:
@@ -163,22 +151,10 @@ paths:
     # None => ListOfLogisticsDeliveryNotes
     get:
       summary: List `logistics-delivery-notes`
-      description: Get a paginated list of all `logistics-delivery-notes`.
+      description: Get a paginated list of all `logistics-delivery-notes`. Results are sorted by id in ascending order.
       parameters:
-        - in: query
-          name: offset
-          description: The number of items to skip before starting to collect the result set.
-          required: false
-          schema:
-            type: integer
-            minimum: 0
-        - in: query
-          name: limit
-          description: The maximum number of items to return. If the value exceeds the maximum, then the maximum value will be used.
-          required: false
-          schema:
-            type: integer
-            exclusiveMinimum: 0
+        - $ref: "#/components/parameters/Offset"
+        - $ref: "#/components/parameters/Limit"
         - in: query
           name: number
           schema:
@@ -389,22 +365,10 @@ paths:
     # None => ListOfLogisticsDeliveryInstructions
     get:
       summary: List `logistics-delivery-instructions`
-      description: Get a paginated list of all `logistics-delivery-instructions`.
+      description: Get a paginated list of all `logistics-delivery-instructions`. Results are sorted by id in ascending order.
       parameters:
-        - in: query
-          name: offset
-          description: The number of items to skip before starting to collect the result set.
-          required: false
-          schema:
-            type: integer
-            minimum: 0
-        - in: query
-          name: limit
-          description: The maximum number of items to return. If the value exceeds the maximum, then the maximum value will be used.
-          required: false
-          schema:
-            type: integer
-            exclusiveMinimum: 0
+        - $ref: "#/components/parameters/Offset"
+        - $ref: "#/components/parameters/Limit"
         - in: query
           name: number
           schema:
@@ -557,22 +521,10 @@ paths:
     # None => ListOfLogisticsInventoryChanges
     get:
       summary: List `logistics-inventory-changes`
-      description: Get a paginated list of all `logistics-inventory-changes`.
+      description: Get a paginated list of all `logistics-inventory-changes`. Results are sorted by id in ascending order.
       parameters:
-        - in: query
-          name: offset
-          description: The number of items to skip before starting to collect the result set.
-          required: false
-          schema:
-            type: integer
-            minimum: 0
-        - in: query
-          name: limit
-          description: The maximum number of items to return. If the value exceeds the maximum, then the maximum value will be used.
-          required: false
-          schema:
-            type: integer
-            exclusiveMinimum: 0
+        - $ref: "#/components/parameters/Offset"
+        - $ref: "#/components/parameters/Limit"
         - in: query
           name: number
           schema:
@@ -674,22 +626,10 @@ paths:
     # None => ListOfLogisticsShipments
     get:
       summary: List `logistics-shipments`
-      description: Get a paginated list of all `logistics-shipments`.
+      description: Get a paginated list of all `logistics-shipments`. Results are sorted by id in ascending order.
       parameters:
-        - in: query
-          name: offset
-          description: The number of items to skip before starting to collect the result set.
-          required: false
-          schema:
-            type: integer
-            minimum: 0
-        - in: query
-          name: limit
-          description: The maximum number of items to return. If the value exceeds the maximum, then the maximum value will be used.
-          required: false
-          schema:
-            type: integer
-            exclusiveMinimum: 0
+        - $ref: "#/components/parameters/Offset"
+        - $ref: "#/components/parameters/Limit"
         - in: query
           name: number
           schema:
@@ -881,22 +821,10 @@ paths:
     # None => ListOfLogisticsloadingInstructions
     get:
       summary: List `logistics-loading-instructions`
-      description: Get a paginated list of all `logistics-loading-instructions`.
+      description: Get a paginated list of all `logistics-loading-instructions`. Results are sorted by id in ascending order.
       parameters:
-        - in: query
-          name: offset
-          description: The number of items to skip before starting to collect the result set.
-          required: false
-          schema:
-            type: integer
-            minimum: 0
-        - in: query
-          name: limit
-          description: The maximum number of items to return. If the value exceeds the maximum, then the maximum value will be used.
-          required: false
-          schema:
-            type: integer
-            exclusiveMinimum: 0
+        - $ref: "#/components/parameters/Offset"
+        - $ref: "#/components/parameters/Limit"
         - in: query
           name: number
           schema:
@@ -1073,6 +1001,28 @@ paths:
         "400":
           description: Bad Request        
 components:
+  parameters:
+    Offset:
+      in: query
+      name: offset
+      required: false
+      description: |
+        The number of items to skip. If it is greater than or equal to `count`,
+        then the response is `200 OK` with an empty `items` array.
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+    Limit:
+      in: query
+      name: limit
+      required: false
+      description: |
+        The maximum number of items to return. The default and maximum are server-specific. 
+        If the value exceeds the maximum, then the maximum value will be used.
+      schema:
+        type: integer
+        exclusiveMinimum: 0  
   schemas:
     # Re-usable schemas (5) in alphabetical order:
     Location:
@@ -1147,7 +1097,8 @@ components:
     PaginationLinks:
       type: object
       unevaluatedProperties: false
-      # none of the properties are required.
+      description: |
+        `next` is omitted on the last page. Each `href` keeps the active filters and `limit`.
       properties:
         first:
           type: object
@@ -1549,6 +1500,10 @@ components:
         count:
           type: integer
           minimum: 0
+          description: |
+            Total number of items matching the filters, across all pages.
+            A client calculating its own offsets adds the number of items
+            received to `offset`, and stops when `offset` reaches `count`.
         items:
           type: array
           minItems: 0
@@ -2078,6 +2033,10 @@ components:
         count:
           type: integer
           minimum: 0
+          description: |
+            Total number of items matching the filters, across all pages.
+            A client calculating its own offsets adds the number of items
+            received to `offset`, and stops when `offset` reaches `count`.
         items:
           type: array
           minItems: 0
@@ -3417,6 +3376,10 @@ components:
         count:
           type: integer
           minimum: 0
+          description: |
+            Total number of items matching the filters, across all pages.
+            A client calculating its own offsets adds the number of items
+            received to `offset`, and stops when `offset` reaches `count`.
         items:
           type: array
           minItems: 0
@@ -4401,6 +4364,10 @@ components:
         count:
           type: integer
           minimum: 0
+          description: |
+            Total number of items matching the filters, across all pages.
+            A client calculating its own offsets adds the number of items
+            received to `offset`, and stops when `offset` reaches `count`.
         items:
           type: array
           minItems: 0
@@ -4819,6 +4786,10 @@ components:
         count:
           type: integer
           minimum: 0
+          description: |
+            Total number of items matching the filters, across all pages.
+            A client calculating its own offsets adds the number of items
+            received to `offset`, and stops when `offset` reaches `count`.
         items:
           type: array
           minItems: 0
@@ -5533,6 +5504,10 @@ components:
         count:
           type: integer
           minimum: 0
+          description: |
+            Total number of items matching the filters, across all pages.
+            A client calculating its own offsets adds the number of items
+            received to `offset`, and stops when `offset` reaches `count`.
         items:
           type: array
           minItems: 0
