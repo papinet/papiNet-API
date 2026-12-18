@@ -7,3 +7,11 @@ node_modules/
 *.internal.txt
 
 ~*.xlsx
+
+# AI coding agents: keep tool folders and personal files out of the repo
+# (the shared AGENTS.md / CLAUDE.md at the root stay tracked)
+.claude/
+.gemini/
+.codex/
+.cursor/
+CLAUDE.local.md
