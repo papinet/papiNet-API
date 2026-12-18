@@ -218,7 +218,7 @@ There is one active logistics-shipment available for the _logistics supplier_ to
 ```text
 curl --request GET \
   --url 'http://localhost:3040/logistics-shipments/899de6f8-8a10-493f-9700-bff702710a13' \
-  --header 'X-Provider-State: UC3_Interaction_1_of_Scenario_B' \
+  --header 'X-Provider-State: UC3_Interaction_2_of_Scenario_A' \
   --header 'Authorization: Bearer a4f071c3-fe1f-4a45-9eae-07ddcb5bed26' \
   --header 'Accept: application/json'
 ```
@@ -374,8 +374,8 @@ _Logistics supplier_ is responsible only for distributing the products. _Logisti
 
 ```text
 curl --request PUT --verbose \
-  --url 'http://localhost:3040/logistics-shipments-id' \
-  --header 'X-Provider-State: UC1_Interaction_1_of_Scenario_B' \
+  --url 'http://localhost:3040/logistics-shipments/241119a4-d32d-4c5d-83c7-253211b0530f' \
+  --header 'X-Provider-State: UC3_Interaction_1_of_Scenario_B' \
   --header 'Authorization: Bearer a4f071c3-fe1f-4a45-9eae-07ddcb5bed26' \
   --header 'Content-Type: application/json' \
   --header 'Accept: application/json' \
@@ -412,6 +412,7 @@ curl --request PUT --verbose \
       "postalCode": "34567",
       "countryCode": "SE"
     }
+  },
   "shipFromLocation": {
     "type": "Terminal",
     "identifierBySupplier": "TERM",
@@ -442,7 +443,7 @@ curl --request PUT --verbose \
       "countryCode": "BE"
     }
   },
-  "MainCarrierParty": {
+  "mainCarrierParty": {
     "identifierBySupplier": "CARRIER",
     "nameLines": [
       "CARRIER"
@@ -481,6 +482,8 @@ curl --request PUT --verbose \
   }
 }'
 ```
+
+If all goes well, the _supplier_ responds with the HTTP status code `201 Created`, without response body.
 
 ---
 

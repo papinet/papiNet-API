@@ -13,9 +13,7 @@ Endpoints used in this use case
 * `GET /supplier-orders/{supplierOrderId}`
 * `GET /logistics-delivery-notes`
 * `GET /logistics-delivery-notes/{logisticsDeliveryNoteId}`
-* `POST /logistics-delivery-notes`
 * `PUT /logistics-delivery-notes/{logisticsDeliveryNoteId}`
-* `POST /logistics-goods-receipts`
 * `PUT /logistics-goods-receipts/{logisticsGoodsReceiptId}`
 * `GET /logistics-delivery-instructions`
 * `GET /logistics-delivery-instructions/{deliveryInstructionId}`
@@ -91,7 +89,7 @@ In this scenario, there is 1 _delivery-note_.
 _Logistics supplier_ **receives** details of this _delivery-note_.
 In this scenario, there are 10 _packages_ loaded on this _delivery-note_.
 
-5. _Logistics supplier_ completes the inload of the delivery described in the _delivery-note_ and **posts** a _goods-receipt_ to the _supplier_.
+5. _Logistics supplier_ completes the inload of the delivery described in the _delivery-note_ and **puts/creates** a _goods-receipt_ to the _supplier_.
 
 6. _Logistics supplier_ **requests** to get all active _delivery-instructions_ from _supplier_.
 _Logistics supplier_ **receives** a list of all active _delivery-instructions_.
@@ -100,7 +98,7 @@ In this scenario, there is 1 _delivery-instruction_.
 7. _Logistics supplier_ **requests** to get details of the one specific active _delivery-instruction_ from _supplier_.
 _Logistics supplier_ **receives** details of this _delivery-instruction_, including the quantities planned to be delivered.
 
-8. _Logistics supplier_ completes the loading of the delivery described in the _delivery-instruction_ and **posts** a _delivery-note_, including 10 loaded _packages_, to the _supplier_.
+8. _Logistics supplier_ completes the loading of the delivery described in the _delivery-instruction_ and **puts/creates** a _delivery-note_, including 10 loaded _packages_, to the _supplier_.
 
 **Scenario B:** Bad Weather Flow
 
@@ -122,7 +120,7 @@ In this scenario, there is 1 _delivery-note_.
 _Logistics supplier_ **receives** details of this _delivery-note_.
 In this scenario, there are 10 _packages_ loaded on this _delivery-note_.
 
-5. _Logistics supplier_ completes the inload of the delivery described in the _delivery-note_ and **posts** a _goods-receipt_ to the _supplier_.
+5. _Logistics supplier_ completes the inload of the delivery described in the _delivery-note_ and **puts/creates** a _goods-receipt_ to the _supplier_.
 
 6. _Logistics supplier_ realises that one _package_ is missing and **puts/updates** the _goods-receipt_ to the _supplier_ with the package no. 3 indicated with variance "Not Received", while indicating all the other _packages_ as "AsSpecified".
 
@@ -133,7 +131,7 @@ In this scenario, there is 1 _delivery-instruction_.
 8. _Logistics supplier_ **requests** to get details of the one specific active _delivery-instruction_ from _supplier_.
 _Logistics supplier_ **receives** details of this _delivery-instruction_, including the quantities planned to be delivered.
 
-9. _Logistics supplier_ completes the loading of the delivery described in the _delivery-instruction_ and **posts** a _delivery-note_, including 9 loaded _packages_, to the _supplier_. However, this _delivery_note_ wrongly reports the package no. 3 as loaded, althought it should have been the package no. 10.
+9. _Logistics supplier_ completes the loading of the delivery described in the _delivery-instruction_ and **puts/creates** a _delivery-note_, including 9 loaded _packages_, to the _supplier_. However, this _delivery_note_ wrongly reports the package no. 3 as loaded, althought it should have been the package no. 10.
 
 10. _Logistics supplier_ updates the loading of the delivery instruction and **puts/updates** the delivery note correcting the loading replacing _package_ no. 3 with package no. 10 to _supplier_.
 
@@ -365,7 +363,7 @@ In step 3 of the scenario A the _logistics supplier_ request to get all departed
 
 ```text
 curl --request GET \
-  --url 'http://localhost:3040/logistics-delivery-notes?shipmentStatus=Departed' \
+  --url 'http://localhost:3040/logistics-delivery-notes?eventType=Departed' \
   --header 'X-Provider-State: UC1_Interaction_3_of_Scenario_A' \
   --header 'Authorization: Bearer a4f071c3-fe1f-4a45-9eae-07ddcb5bed26' \
   --header 'Accept: application/json'
@@ -383,7 +381,7 @@ If all goes well, the _logistics supplier_ will receive a response like this:
       "timestamp": "2024-05-16T11:46:39Z",
       "isCancelled": false,
       "isActive": true,
-      "shipmentStatus": "Departed",
+      "eventType": "Departed",
       "shipFromLocation": {
         "identifierBySupplier": "MILL",
         "nameLines": [
@@ -439,7 +437,7 @@ If all goes well, the _logistics supplier_ will receive a response like this:
   "timestamp": "2024-05-16T11:46:39Z",
   "isCancelled": false,
   "isActive": true,
-  "shipmentStatus": "Departed",
+  "eventType": "Departed",
   "deliveryLegs": [
     {
       "number": 1,
@@ -1007,11 +1005,11 @@ If all goes well, the _logistics supplier_ will receive a response like this:
 
 #### UC1_Interaction 5 of Scenario A
 
-In step 5 of scenario A _Logistics supplier_ completes the inload of the delivery note and post logistics goods receipts towards the _supplier_.
+In step 5 of scenario A _Logistics supplier_ completes the inload of the delivery note and put logistics goods receipts towards the _supplier_.
 
 ```text
-curl --request POST --verbose \
-  --url 'http://localhost:3040/logistics-goods-receipts' \
+curl --request PUT --verbose \
+  --url 'http://localhost:3040/logistics-goods-receipts/3aa556bb-7198-4107-8dd9-450845eb365a' \
   --header 'X-Provider-State: UC1_Interaction_5_of_Scenario_A' \
   --header 'Authorization: Bearer a4f071c3-fe1f-4a45-9eae-07ddcb5bed26' \
   --header 'Content-Type: application/json' \
@@ -1031,6 +1029,8 @@ curl --request POST --verbose \
   }'
 ```
 
+If all goes well, the _supplier_ responds with the HTTP status code `201 Created`, without response body.
+
 #### UC1_Interaction 6 of Scenario A
 
 In step 6 of scenario A _logistics supplier_ request to get all active delivery instructions from _supplier_.
@@ -1047,18 +1047,46 @@ If all goes well, the _logistics supplier_ will receive a response like this:
 
 ```json
 {
-    "count": 1,
-    "items": [
-      {
-        "id": "52c5caed-57c6-4a68-97ff-b2745a514af6",
-        "number": "123456SE",
-        "timestamp": "2024-05-19T11:47:41Z",
-        "isCancelled": false,
-        "isActive": true,
-        "sequenceCount": 1
-      }
-    ]
-  }
+  "count": 1,
+  "items": [
+    {
+      "id": "52c5caed-57c6-4a68-97ff-b2745a514af6",
+      "number": "123456SE",
+      "timestamp": "2024-05-19T11:47:41Z",
+      "isCancelled": false,
+      "isActive": true,
+      "shipFromLocation": {
+        "identifierBySupplier": "TERM",
+        "nameLines": [
+          "TermName"
+        ],
+        "address": {
+          "addressLines": [
+            "Term Road 1"
+          ],
+          "city": "CITY 2",
+          "postalCode": "34567",
+          "countryCode": "SE"
+        }
+      },
+      "shipToLocation": {
+        "identifierBySupplier": "DEST1",
+        "nameLines": [
+          "CustomerName"
+        ],
+        "address": {
+          "addressLines": [
+            "Customer Road 1"
+          ],
+          "city": "CITY",
+          "postalCode": "23456",
+          "countryCode": "BE"
+        }
+      },
+      "lineItemCount": 1
+    }
+  ]
+}
 ```
 
 #### UC1_Interaction 7 of Scenario A
@@ -1082,117 +1110,111 @@ If all goes well, the _logistics supplier_ will receive a response like this:
   "timestamp": "2024-05-19T11:47:41Z",
   "isCancelled": false,
   "isActive": true,
-  "sequences": [
+  "supplierParty": {
+    "identifierBySupplier": "MILL",
+    "nameLines": [
+      "MillName"
+    ],
+    "address": {
+      "addressLines": [
+        "Mill Road 1"
+      ],
+      "city": "CITY",
+      "postalCode": "12345",
+      "countryCode": "SE"
+    }
+  },
+  "buyerParty": {
+    "identifierBySupplier": "Buyer",
+    "nameLines": [
+      "BuyerName"
+    ],
+    "address": {
+      "addressLines": [
+        "Buyer Road 1"
+      ],
+      "city": "CITY",
+      "postalCode": "23456",
+      "countryCode": "BE"
+    }
+  },
+  "deliveryLegs": [
     {
       "number": 1,
-      "isCancelled": false,
-      "supplierParty": {
-        "identifierBySupplier": "MILL",
+      "shipFromLocation": {
+        "identifierBySupplier": "TERM",
         "nameLines": [
-          "MillName"
+          "TermName"
         ],
         "address": {
           "addressLines": [
-            "Mill Road 1"
+            "Term Road 1"
           ],
-          "city": "CITY",
-          "postalCode": "12345",
+          "city": "CITY 2",
+          "postalCode": "34567",
           "countryCode": "SE"
         }
       },
-      "buyerParty": {
-        "identifierBySupplier": "Buyer",
+      "shipToLocation": {
+        "identifierBySupplier": "DEST1",
         "nameLines": [
-          "BuyerName"
+          "CustomerName"
         ],
         "address": {
           "addressLines": [
-            "Buyer Road 1"
+            "Customer Road 1"
           ],
           "city": "CITY",
           "postalCode": "23456",
           "countryCode": "BE"
         }
       },
-      "deliveryLegs": [
+      "termsOfDelivery": {
+        "incoterms": {
+          "location": "Destination",
+          "code": "DAP",
+          "version": "2020"
+        }
+      },
+      "mainCarrierParty": {
+        "identifierBySupplier": "CARRIER"
+      },
+      "requestedArrivalDateTime": "2024-05-24T10:00",
+      "transport": {
+        "modeType": "Road"
+      }
+    }
+  ],
+  "lineItems": [
+    {
+      "number": 1,
+      "supplierOrderNumber": "ABCD-476408",
+      "supplierOrderLineItemNumber": 1,
+      "callOffNumber": "123456SE",
+      "callOffLineItemNumber": 1,
+      "quantities": [
         {
-          "number": 1,
-          "shipFromLocation": {
-            "identifierBySupplier": "TERM",
-            "nameLines": [
-              "TermName"
-            ],
-            "address": {
-              "addressLines": [
-                "Term Road 1"
-              ],
-              "city": "CITY 2",
-              "postalCode": "34567",
-              "countryCode": "SE"
-            }
-          },
-          "shipToLocation": {
-            "identifierBySupplier": "DEST1",
-            "nameLines": [
-              "CustomerName"
-            ],
-            "address": {
-              "addressLines": [
-                "Customer Road 1"
-              ],
-              "city": "CITY",
-              "postalCode": "23456",
-              "countryCode": "BE"
-            }
-          },
-          "termsOfDelivery": {
-            "incoterms": {
-              "location": "Destination",
-              "code": "DAP",
-              "version": "2020"
-            }
-          },
-          "mainCarrierParty": {
-            "identifierBySupplier": "CARRIER"
-          },
-          "requestedArrivalDateTime": "2024-05-24T10:00",
-          "transport": {
-            "modeType": "Road"
-          }
+          "context": "Instructed",
+          "type": "Count",
+          "value": 10,
+          "uom": "ReelPackage"
+        },
+        {
+          "context": "Instructed",
+          "type": "GrossWeight",
+          "value": 20000,
+          "uom": "Kilogram"
         }
       ],
-      "lineItems": [
+      "loadingCharacteristics": [
         {
-          "number": 1,
-          "supplierOrderNumber": "ABCD-476408",
-          "supplierOrderLineItemNumber": 1,
-          "callOffNumber": "123456SE",
-          "callOffLineItemNumber": 1,
-          "quantities": [
-            {
-              "context": "Instructed",
-              "type": "Count",
-              "value": 10,
-              "uom": "ReelPackage"
-            },
-            {
-              "context": "Instructed",
-              "type": "GrossWeight",
-              "value": 20000,
-              "uom": "Kilogram"
-            }
-          ],
-          "loadingCharacteristics": [
-            {
-              "type": "Standing",
-              "labelOrientation": "BackEndSide"
-            }
-          ],
-          "unloadingCharacteristics": [
-            {
-              "text": "GBUNREAR*unloading from back of vehicle Book in - 72h before delivery"
-            }
-          ]
+          "type": "Standing",
+          "labelOrientation": "BackEndSide"
+        }
+      ],
+      "unloadingCharacteristics": [
+        {
+          "text": "GBUNREAR*unloading from back of vehicle Book in - 72h before delivery"
         }
       ]
     }
@@ -1202,11 +1224,11 @@ If all goes well, the _logistics supplier_ will receive a response like this:
 
 #### UC1_Interaction 8 of Scenario A
 
-In step 8 of scenario A _logistics supplier_ confirms the loading of the delivery instruction and post the delivery note with 10 loaded packages towards the _supplier_.
+In step 8 of scenario A _logistics supplier_ confirms the loading of the delivery instruction and put the delivery note with 10 loaded packages towards the _supplier_.
 
 ```text
-curl --request POST --verbose \
-  --url 'http://localhost:3040/logistics-delivery-notes' \
+curl --request PUT --verbose \
+  --url 'http://localhost:3040/logistics-delivery-notes/fc190dd0-d239-40db-8196-ea72ae5b4841' \
   --header 'X-Provider-State: UC1_Interaction_8_of_Scenario_A' \
   --header 'Authorization: Bearer a4f071c3-fe1f-4a45-9eae-07ddcb5bed26' \
   --header 'Content-Type: application/json' \
@@ -1217,7 +1239,7 @@ curl --request POST --verbose \
     "timestamp": "2024-05-23T12:26:16Z",
     "isCancelled": false,
     "isActive": true,
-    "shipmentStatus": "Departed",
+    "eventType": "Departed",
     "deliveryLegs": [
       {
         "number": 1,
@@ -1704,6 +1726,8 @@ curl --request POST --verbose \
   }'
 ```
 
+If all goes well, the _supplier_ responds with the HTTP status code `201 Created`, without response body.
+
 ### Scenario B: Bad Weather Flow
 
 #### UC1_Interaction 0 of Scenario B (Authentication)
@@ -1932,7 +1956,7 @@ In step 3 of the scenario B the _logistics supplier_ request to get all departed
 
 ```text
 curl --request GET \
-  --url 'http://localhost:3040/logistics-delivery-notes?shipmentStatus=Departed' \
+  --url 'http://localhost:3040/logistics-delivery-notes?eventType=Departed' \
   --header 'X-Provider-State: UC1_Interaction_3_of_Scenario_B' \
   --header 'Authorization: Bearer a4f071c3-fe1f-4a45-9eae-07ddcb5bed26' \
   --header 'Accept: application/json'
@@ -1950,7 +1974,7 @@ If all goes well, the _logistics supplier_ will receive a response like this:
       "timestamp": "2024-05-16T11:46:39Z",
       "isCancelled": false,
       "isActive": true,
-      "shipmentStatus": "Departed",
+      "eventType": "Departed",
       "shipFromLocation": {
         "identifierBySupplier": "MILL",
         "nameLines": [
@@ -2006,7 +2030,7 @@ If all goes well, the _logistics supplier_ will receive a response like this:
   "timestamp": "2024-05-16T11:46:39Z",
   "isCancelled": false,
   "isActive": true,
-  "shipmentStatus": "Departed",
+  "eventType": "Departed",
   "deliveryLegs": [
     {
       "number": 1,
@@ -2574,11 +2598,11 @@ If all goes well, the _logistics supplier_ will receive a response like this:
 
 #### UC1_Interaction 5 of Scenario B
 
-In step 5 of scenario B _Logistics supplier_ completes the inload of the delivery note and post logistics goods receipts towards the _supplier_.
+In step 5 of scenario B _Logistics supplier_ completes the inload of the delivery note and put logistics goods receipts towards the _supplier_.
 
 ```text
-curl --request POST --verbose \
-  --url 'http://localhost:3040/logistics-goods-receipts' \
+curl --request PUT --verbose \
+  --url 'http://localhost:3040/logistics-goods-receipts/3aa556bb-7198-4107-8dd9-450845eb365a' \
   --header 'X-Provider-State: UC1_Interaction_5_of_Scenario_B' \
   --header 'Authorization: Bearer a4f071c3-fe1f-4a45-9eae-07ddcb5bed26'
   --header 'Content-Type: application/json' \
@@ -2597,6 +2621,8 @@ curl --request POST --verbose \
     "unloadingDateTime": "2024-05-18T11:10:04"
   }'
 ```
+
+If all goes well, the _supplier_ responds with the HTTP status code `201 Created`, without response body.
 
 #### UC1_Interaction 6 of Scenario B
 
@@ -2816,6 +2842,8 @@ curl --request PUT --verbose \
   }'
 ```
 
+If all goes well, the _supplier_ responds with the HTTP status code `204 No Content`, without response body.
+
 #### UC1_Interaction 7 of Scenario B
 
 In step 7 of scenario B _logistics supplier_ request to get all active delivery instructions from _supplier_.
@@ -2832,18 +2860,46 @@ If all goes well, the _logistics supplier_ will receive a response like this:
 
 ```json
 {
-    "count": 1,
-    "items": [
-      {
-        "id": "52c5caed-57c6-4a68-97ff-b2745a514af6",
-        "number": "123456SE",
-        "timestamp": "2024-05-19T11:47:41Z",
-        "isCancelled": false,
-        "isActive": true,
-        "sequenceCount": 1
-      }
-    ]
-  }
+  "count": 1,
+  "items": [
+    {
+      "id": "52c5caed-57c6-4a68-97ff-b2745a514af6",
+      "number": "123456SE",
+      "timestamp": "2024-05-19T11:47:41Z",
+      "isCancelled": false,
+      "isActive": true,
+      "shipFromLocation": {
+        "identifierBySupplier": "TERM",
+        "nameLines": [
+          "TermName"
+        ],
+        "address": {
+          "addressLines": [
+            "Term Road 1"
+          ],
+          "city": "CITY 2",
+          "postalCode": "34567",
+          "countryCode": "SE"
+        }
+      },
+      "shipToLocation": {
+        "identifierBySupplier": "DEST1",
+        "nameLines": [
+          "CustomerName"
+        ],
+        "address": {
+          "addressLines": [
+            "Customer Road 1"
+          ],
+          "city": "CITY",
+          "postalCode": "23456",
+          "countryCode": "BE"
+        }
+      },
+      "lineItemCount": 1
+    }
+  ]
+}
 ```
 
 #### UC1_Interaction 8 of Scenario B
@@ -2867,118 +2923,112 @@ If all goes well, the _logistics supplier_ will receive a response like this:
   "timestamp": "2024-05-19T11:47:41Z",
   "isCancelled": false,
   "isActive": true,
-  "sequences": [
+  "supplierParty": {
+    "identifierBySupplier": "MILL",
+    "nameLines": [
+      "Company",
+      "MillName"
+    ],
+    "address": {
+      "addressLines": [
+        "Mill Road 1"
+      ],
+      "city": "CITY",
+      "postalCode": "12345",
+      "countryCode": "SE"
+    }
+  },
+  "buyerParty": {
+    "identifierBySupplier": "Buyer",
+    "nameLines": [
+      "BuyerName"
+    ],
+    "address": {
+      "addressLines": [
+        "Buyer Road 1"
+      ],
+      "city": "CITY",
+      "postalCode": "23456",
+      "countryCode": "BE"
+    }
+  },
+  "deliveryLegs": [
     {
       "number": 1,
-      "isCancelled": false,
-      "supplierParty": {
-        "identifierBySupplier": "MILL", 
+      "shipFromLocation": {
+        "identifierBySupplier": "TERM",
         "nameLines": [
-          "Company",
-          "MillName"
+          "TermName"
         ],
         "address": {
           "addressLines": [
-            "Mill Road 1"
+            "Term Road 1"
           ],
-          "city": "CITY",
-          "postalCode": "12345",
+          "city": "CITY 2",
+          "postalCode": "34567",
           "countryCode": "SE"
         }
       },
-      "buyerParty": {
-        "identifierBySupplier": "Buyer",
+      "shipToLocation": {
+        "identifierBySupplier": "DEST1",
         "nameLines": [
-          "BuyerName"
+          "CustomerName"
         ],
         "address": {
           "addressLines": [
-            "Buyer Road 1"
+            "Customer Road 1"
           ],
           "city": "CITY",
           "postalCode": "23456",
           "countryCode": "BE"
         }
       },
-      "deliveryLegs": [
+      "termsOfDelivery": {
+        "incoterms": {
+          "location": "Destination",
+          "code": "DAP",
+          "version": "2020"
+        }
+      },
+      "mainCarrierParty": {
+        "identifierBySupplier": "CARRIER"
+      },
+      "requestedArrivalDateTime": "2024-05-24T10:00",
+      "transport": {
+        "modeType": "Road"
+      }
+    }
+  ],
+  "lineItems": [
+    {
+      "number": 1,
+      "supplierOrderNumber": "ABCD-476408",
+      "supplierOrderLineItemNumber": 1,
+      "callOffNumber": "123456SE",
+      "callOffLineItemNumber": 1,
+      "quantities": [
         {
-          "number": 1,
-          "shipFromLocation": {
-            "identifierBySupplier": "TERM",
-            "nameLines": [
-              "TermName"
-            ],
-            "address": {
-              "addressLines": [
-                "Term Road 1"
-              ],
-              "city": "CITY 2",
-              "postalCode": "34567",
-              "countryCode": "SE"
-            }
-          },
-          "shipToLocation": {
-            "identifierBySupplier": "DEST1",
-            "nameLines": [
-              "CustomerName"
-            ],
-            "address": {
-              "addressLines": [
-                "Customer Road 1"
-              ],
-              "city": "CITY",
-              "postalCode": "23456",
-              "countryCode": "BE"
-            }
-          },
-          "termsOfDelivery": {
-            "incoterms": {
-              "location": "Destination",
-              "code": "DAP",
-              "version": "2020"
-            }
-          },
-          "mainCarrierParty": {
-            "identifierBySupplier": "CARRIER"
-          },
-          "requestedArrivalDateTime": "2024-05-24T10:00",
-          "transport": {
-            "modeType": "Road"
-          }
+          "context": "Instructed",
+          "type": "Count",
+          "value": 9,
+          "uom": "ReelPackage"
+        },
+        {
+          "context": "Instructed",
+          "type": "GrossWeight",
+          "value": 18000,
+          "uom": "Kilogram"
         }
       ],
-      "lineItems": [
+      "loadingCharacteristics": [
         {
-          "number": 1,
-          "supplierOrderNumber": "ABCD-476408",
-          "supplierOrderLineItemNumber": 1,
-          "callOffNumber": "123456SE",
-          "callOffLineItemNumber": 1,
-          "quantities": [
-            {
-              "context": "Instructed",
-              "type": "Count",
-              "value": 9,
-              "uom": "ReelPackage"
-            },
-            {
-              "context": "Instructed",
-              "type": "GrossWeight",
-              "value": 18000,
-              "uom": "Kilogram"
-            }
-          ],
-          "loadingCharacteristics": [
-            {
-              "type": "Standing",
-              "labelOrientation": "BackEndSide"
-            }
-          ],
-          "unloadingCharacteristics": [
-            {
-              "text": "GBUNREAR*unloading from back of vehicle Book in - 72h before delivery"
-            }
-          ]
+          "type": "Standing",
+          "labelOrientation": "BackEndSide"
+        }
+      ],
+      "unloadingCharacteristics": [
+        {
+          "text": "GBUNREAR*unloading from back of vehicle Book in - 72h before delivery"
         }
       ]
     }
@@ -2988,11 +3038,11 @@ If all goes well, the _logistics supplier_ will receive a response like this:
 
 #### UC1_Interaction 9 of Scenario B
 
-In step 9 of scenario B _logistics supplier_ confirms the loading of the delivery instruction and post the delivery note with 9 loaded packages towards the _supplier_.
+In step 9 of scenario B _logistics supplier_ confirms the loading of the delivery instruction and put the delivery note with 9 loaded packages towards the _supplier_.
 
 ```text
-curl --request POST --verbose \
-  --url 'http://localhost:3040/logistics-delivery-notes' \
+curl --request PUT --verbose \
+  --url 'http://localhost:3040/logistics-delivery-notes/fc190dd0-d239-40db-8196-ea72ae5b4841' \
   --header 'X-Provider-State: UC1_Interaction_9_of_Scenario_B' \
   --header 'Authorization: Bearer a4f071c3-fe1f-4a45-9eae-07ddcb5bed26' \
   --header 'Content-Type: application/json' \
@@ -3003,7 +3053,7 @@ curl --request POST --verbose \
     "timestamp": "2024-05-23T12:26:16Z",
     "isCancelled": false,
     "isActive": true,
-    "shipmentStatus": "Departed",
+    "eventType": "Departed",
     "deliveryLegs": [
       {
         "number": 1,
@@ -3447,6 +3497,8 @@ curl --request POST --verbose \
   }'
 ```
 
+If all goes well, the _supplier_ responds with the HTTP status code `201 Created`, without response body.
+
 #### UC1_Interaction 10 of Scenario B
 
 In step 10 of scenario B the _logistics supplier_ updates the loading of the delivery instruction and put the delivery note towards the _supplier_ correcting loading, replacing package no. 3 (which has previously been reported as "NotReceived") with package no. 10.
@@ -3464,7 +3516,7 @@ curl --request PUT --verbose \
     "timestamp": "2024-05-23T12:26:16Z",
     "isCancelled": false,
     "isActive": true,
-    "shipmentStatus": "Departed",
+    "eventType": "Departed",
     "deliveryLegs": [
       {
         "number": 1,
@@ -3907,3 +3959,5 @@ curl --request PUT --verbose \
     ]
   }'
 ```
+
+If all goes well, the _supplier_ responds with the HTTP status code `204 No Content`, without response body.
