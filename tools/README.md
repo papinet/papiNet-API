@@ -1,4 +1,4 @@
-Copyright 2000 - 2026 the Confederation of European Paper Industries AISBL ("papiNet") the "Copyright Owner". All rights reserved by the Copyright Owner under the laws of the United States, Belgium, the European Economic Community, and all states, domestic and foreign. For support, more information, or to report implementation bugs, please contact papiNet at https://github.com/papinet.
+Copyright 2000 - 2026 the Confederation of European Paper Industries AISBL ("papiNet") the "Copyright Owner". All rights reserved by the Copyright Owner under the laws of the United States, Belgium, the European Economic Community, and all states, domestic and foreign. For support, more information, or to report implementation bugs, please contact papiNet at https://github.com/papinet/papiNet-API/issues.
 
 ## Tools
 
@@ -135,3 +135,25 @@ python check-instances-with-markdown-and-pact.py
 ```
 
 You can install Python without administrative rights using the Python Windows Installer available at <https://www.python.org/downloads/>.
+
+### `check-pact-against-openapi.py`
+
+This Python script checks the example interactions of a version's Pact file (`stub/papiNet.PACT.json` or `mock/papiNet.PACT.json`) against the OpenAPI document `papiNet-API.yaml` of the same version. For each interaction it finds the matching operation, validates the path and query parameters against their declarations (undeclared or missing required query parameters, and values that do not match the parameter schema), validates the request and response bodies against their schemas, and checks that the response status code is documented. It also lists the operations that have no example in the Pact file. It works for any version folder.
+
+```text
+pip install -r requirements.txt
+```
+
+```text
+python check-pact-against-openapi.py ../5.0.0
+```
+
+You can also give the two files explicitly:
+
+```text
+python check-pact-against-openapi.py ../5.0.0/papiNet-API.yaml ../5.0.0/stub/papiNet.PACT.json
+```
+
+The exit code is `0` when no problem is found, `1` otherwise. Use `--max-errors 0` to report all errors per body instead of the first 5. The `/tokens` endpoint is skipped because it is not part of the OpenAPI document.
+
+Supported Pact specification versions are 2.x and 3.x (the query can be given as a string or as a map of values). A Pact file declaring another version is rejected.
