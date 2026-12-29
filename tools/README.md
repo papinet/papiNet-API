@@ -138,7 +138,7 @@ You can install Python without administrative rights using the Python Windows In
 
 ### `check-pact-against-openapi.py`
 
-This Python script checks the example interactions of a version's Pact file (`stub/papiNet.PACT.json` or `mock/papiNet.PACT.json`) against the OpenAPI document `papiNet-API.yaml` of the same version. For each interaction it finds the matching operation, validates the request and response bodies against their schemas, and checks that the response status code is documented. It also lists the operations that have no example in the Pact file. It works for any version folder.
+This Python script checks the example interactions of a version's Pact file (`stub/papiNet.PACT.json` or `mock/papiNet.PACT.json`) against the OpenAPI document `papiNet-API.yaml` of the same version. For each interaction it finds the matching operation, validates the path and query parameters against their declarations (undeclared or missing required query parameters, and values that do not match the parameter schema), validates the request and response bodies against their schemas, and checks that the response status code is documented. It also lists the operations that have no example in the Pact file. It works for any version folder.
 
 ```text
 pip install -r requirements.txt
@@ -155,3 +155,5 @@ python check-pact-against-openapi.py ../5.0.0/papiNet-API.yaml ../5.0.0/stub/pap
 ```
 
 The exit code is `0` when no problem is found, `1` otherwise. Use `--max-errors 0` to report all errors per body instead of the first 5. The `/tokens` endpoint is skipped because it is not part of the OpenAPI document.
+
+Supported Pact specification versions are 2.x and 3.x (the query can be given as a string or as a map of values). A Pact file declaring another version is rejected.
