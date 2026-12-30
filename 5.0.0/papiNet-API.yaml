@@ -38,22 +38,10 @@ paths:
     # None => ListOfSupplierOrders
     get:
       summary: List `supplier-orders`
-      description: Get a paginated list of all `supplier-orders`.
+      description: Get a paginated list of all `supplier-orders`. Results are sorted by id in ascending order.
       parameters:
-        - in: query
-          name: offset
-          description: The number of items to skip before starting to collect the result set.
-          required: false
-          schema:
-            type: integer
-            minimum: 0
-        - in: query
-          name: limit
-          description: The maximum number of items to return. If the value exceeds the maximum, then the maximum value will be used.
-          required: false
-          schema:
-            type: integer
-            exclusiveMinimum: 0
+        - $ref: "#/components/parameters/Offset"
+        - $ref: "#/components/parameters/Limit"
         - in: query
           name: number
           schema:
@@ -65,9 +53,10 @@ paths:
           name: timestamp
           schema:
             type: string
-            minLength: 1
+            pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z\/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$
+            example: 2026-12-12T08:00:00Z/2099-12-31T23:59:59Z
           required: false
-          description: filter based on `timestamp` (can contain an ISO 8601 interval)
+          description: filter based on `timestamp` containing an ISO 8601 date-time interval.
         - in: query
           name: isActive
           schema:
@@ -162,22 +151,10 @@ paths:
     # None => ListOfLogisticsDeliveryNotes
     get:
       summary: List `logistics-delivery-notes`
-      description: Get a paginated list of all `logistics-delivery-notes`.
+      description: Get a paginated list of all `logistics-delivery-notes`. Results are sorted by id in ascending order.
       parameters:
-        - in: query
-          name: offset
-          description: The number of items to skip before starting to collect the result set.
-          required: false
-          schema:
-            type: integer
-            minimum: 0
-        - in: query
-          name: limit
-          description: The maximum number of items to return. If the value exceeds the maximum, then the maximum value will be used.
-          required: false
-          schema:
-            type: integer
-            exclusiveMinimum: 0
+        - $ref: "#/components/parameters/Offset"
+        - $ref: "#/components/parameters/Limit"
         - in: query
           name: number
           schema:
@@ -189,9 +166,10 @@ paths:
           name: timestamp
           schema:
             type: string
-            minLength: 1
+            pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z\/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$
+            example: 2026-12-12T08:00:00Z/2099-12-31T23:59:59Z
           required: false
-          description: filter based on `timestamp` (can contain an ISO 8601 interval)
+          description: filter based on `timestamp` containing an ISO 8601 date-time interval.
         - in: query
           name: eventType
           schema:
@@ -387,22 +365,10 @@ paths:
     # None => ListOfLogisticsDeliveryInstructions
     get:
       summary: List `logistics-delivery-instructions`
-      description: Get a paginated list of all `logistics-delivery-instructions`.
+      description: Get a paginated list of all `logistics-delivery-instructions`. Results are sorted by id in ascending order.
       parameters:
-        - in: query
-          name: offset
-          description: The number of items to skip before starting to collect the result set.
-          required: false
-          schema:
-            type: integer
-            minimum: 0
-        - in: query
-          name: limit
-          description: The maximum number of items to return. If the value exceeds the maximum, then the maximum value will be used.
-          required: false
-          schema:
-            type: integer
-            exclusiveMinimum: 0
+        - $ref: "#/components/parameters/Offset"
+        - $ref: "#/components/parameters/Limit"
         - in: query
           name: number
           schema:
@@ -414,9 +380,10 @@ paths:
           name: timestamp
           schema:
             type: string
-            minLength: 1
+            pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z\/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$
+            example: 2026-12-12T08:00:00Z/2099-12-31T23:59:59Z
           required: false
-          description: filter based on `timestamp` (can contain an ISO 8601 interval)
+          description: filter based on `timestamp` containing an ISO 8601 date-time interval.
         - in: query
           name: isActive
           schema:
@@ -554,22 +521,10 @@ paths:
     # None => ListOfLogisticsInventoryChanges
     get:
       summary: List `logistics-inventory-changes`
-      description: Get a paginated list of all `logistics-inventory-changes`.
+      description: Get a paginated list of all `logistics-inventory-changes`. Results are sorted by id in ascending order.
       parameters:
-        - in: query
-          name: offset
-          description: The number of items to skip before starting to collect the result set.
-          required: false
-          schema:
-            type: integer
-            minimum: 0
-        - in: query
-          name: limit
-          description: The maximum number of items to return. If the value exceeds the maximum, then the maximum value will be used.
-          required: false
-          schema:
-            type: integer
-            exclusiveMinimum: 0
+        - $ref: "#/components/parameters/Offset"
+        - $ref: "#/components/parameters/Limit"
         - in: query
           name: number
           schema:
@@ -581,9 +536,10 @@ paths:
           name: timestamp
           schema:
             type: string
-            minLength: 1
+            pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z\/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$
+            example: 2026-12-12T08:00:00Z/2099-12-31T23:59:59Z
           required: false
-          description: filter based on `timestamp` (can contain an ISO 8601 interval)
+          description: filter based on `timestamp` containing an ISO 8601 date-time interval.
         - in: query
           name: isActive
           schema:
@@ -670,22 +626,10 @@ paths:
     # None => ListOfLogisticsShipments
     get:
       summary: List `logistics-shipments`
-      description: Get a paginated list of all `logistics-shipments`.
+      description: Get a paginated list of all `logistics-shipments`. Results are sorted by id in ascending order.
       parameters:
-        - in: query
-          name: offset
-          description: The number of items to skip before starting to collect the result set.
-          required: false
-          schema:
-            type: integer
-            minimum: 0
-        - in: query
-          name: limit
-          description: The maximum number of items to return. If the value exceeds the maximum, then the maximum value will be used.
-          required: false
-          schema:
-            type: integer
-            exclusiveMinimum: 0
+        - $ref: "#/components/parameters/Offset"
+        - $ref: "#/components/parameters/Limit"
         - in: query
           name: number
           schema:
@@ -697,9 +641,10 @@ paths:
           name: timestamp
           schema:
             type: string
-            minLength: 1
+            pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z\/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$
+            example: 2026-12-12T08:00:00Z/2099-12-31T23:59:59Z
           required: false
-          description: filter based on `timestamp` (can contain an ISO 8601 interval)
+          description: filter based on `timestamp` containing an ISO 8601 date-time interval.
         - in: query
           name: isActive
           schema:
@@ -876,22 +821,10 @@ paths:
     # None => ListOfLogisticsloadingInstructions
     get:
       summary: List `logistics-loading-instructions`
-      description: Get a paginated list of all `logistics-loading-instructions`.
+      description: Get a paginated list of all `logistics-loading-instructions`. Results are sorted by id in ascending order.
       parameters:
-        - in: query
-          name: offset
-          description: The number of items to skip before starting to collect the result set.
-          required: false
-          schema:
-            type: integer
-            minimum: 0
-        - in: query
-          name: limit
-          description: The maximum number of items to return. If the value exceeds the maximum, then the maximum value will be used.
-          required: false
-          schema:
-            type: integer
-            exclusiveMinimum: 0
+        - $ref: "#/components/parameters/Offset"
+        - $ref: "#/components/parameters/Limit"
         - in: query
           name: number
           schema:
@@ -903,9 +836,10 @@ paths:
           name: timestamp
           schema:
             type: string
-            minLength: 1
+            pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z\/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$
+            example: 2026-12-12T08:00:00Z/2099-12-31T23:59:59Z
           required: false
-          description: filter based on `timestamp` (can contain an ISO 8601 interval)
+          description: filter based on `timestamp` containing an ISO 8601 date-time interval.
         - in: query
           name: isActive
           schema:
@@ -1067,6 +1001,28 @@ paths:
         "400":
           description: Bad Request        
 components:
+  parameters:
+    Offset:
+      in: query
+      name: offset
+      required: false
+      description: |
+        The number of items to skip. If it is greater than or equal to `count`,
+        then the response is `200 OK` with an empty `items` array.
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+    Limit:
+      in: query
+      name: limit
+      required: false
+      description: |
+        The maximum number of items to return. The default and maximum are server-specific. 
+        If the value exceeds the maximum, then the maximum value will be used.
+      schema:
+        type: integer
+        exclusiveMinimum: 0  
   schemas:
     # Re-usable schemas (5) in alphabetical order:
     Location:
@@ -1141,7 +1097,8 @@ components:
     PaginationLinks:
       type: object
       unevaluatedProperties: false
-      # none of the properties are required.
+      description: |
+        `next` is omitted on the last page. Each `href` keeps the active filters and `limit`.
       properties:
         first:
           type: object
@@ -1504,6 +1461,34 @@ components:
       type: object
       unevaluatedProperties: false
       # And empty object is good enough for now :-)
+    ResourceMetaData:
+      type: object
+      readOnly: true
+      description: |
+        System-managed provenance meta data for a resource. 
+        Meta data is read only and will be supplied only in GET responses. 
+        The meta data is used to determine the source of the resource identification, properties `id:` and `number:`, 
+        and the party that has assigned the resource identification to the resource.
+      required:
+        - source
+        - assigningPartyIdentifierBySupplier
+      properties:
+        source:
+          readOnly: true
+          type: string
+          enum:
+            - server
+            - external_put
+          description: |
+            Indicates whether the resource identification, properties `id:` and `number:`, 
+            was generated by the server or supplied via an external PUT request.
+        assigningPartyIdentifierBySupplier:
+          readOnly: true
+          type: string
+          minLength: 1
+          description: |
+           The party identifier defined by the _Supplier_ for the party that has assigned 
+           the resource identification, properties `id:` and `number:`, to the resource. 
     # API endpoint schemas (13) in order of appearance:
     ListOfSupplierOrders:
       type: object
@@ -1515,6 +1500,10 @@ components:
         count:
           type: integer
           minimum: 0
+          description: |
+            Total number of items matching the filters, across all pages.
+            A client calculating its own offsets adds the number of items
+            received to `offset`, and stops when `offset` reaches `count`.
         items:
           type: array
           minItems: 0
@@ -1539,7 +1528,9 @@ components:
               timestamp:
                 type: string
                 format: date-time
-                # UTC MUST be used!
+                pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+                description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+                example: 2026-12-11T13:20:00Z
               isCancelled:
                 type: boolean
               isActive:
@@ -1580,7 +1571,9 @@ components:
         timestamp:
           type: string
           format: date-time
-          # UTC MUST be used!
+          pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+          description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+          example: 2026-12-11T13:20:00Z
         isCancelled:
           type: boolean
         isActive:
@@ -1729,31 +1722,28 @@ components:
                       $ref: "#/components/schemas/Party"
                     estimatedLoadingDateTime:
                       type: string
-                      minLength: 4
-                      description: |-
-                        It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                        - 2023-08-16T13:00/2023-08-18T13:00
-                        - 2023-08-16/2023-08-18
-                        - 2023-08-16T13:00/P2D
-                        - P2D/2023-08-18T13:00
+                      pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+                      description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+                      examples:
+                        - 2026-12-11T13:20
+                        - 2026-12-11T13:20/2026-12-12T15:30
+                        - 2026-12-11/2026-12-12
                     estimatedDepartureDateTime:
                       type: string
-                      minLength: 4
-                      description: |-
-                        It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                        - 2023-08-16T13:00/2023-08-18T13:00
-                        - 2023-08-16/2023-08-18
-                        - 2023-08-16T13:00/P2D
-                        - P2D/2023-08-18T13:00
+                      pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+                      description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+                      examples:
+                        - 2026-12-11T13:20
+                        - 2026-12-11T13:20/2026-12-12T15:30
+                        - 2026-12-11/2026-12-12
                     estimatedArrivalDateTime:
                       type: string
-                      minLength: 4
-                      description: |-
-                        It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                        - 2023-08-16T13:00/2023-08-18T13:00
-                        - 2023-08-16/2023-08-18
-                        - 2023-08-16T13:00/P2D
-                        - P2D/2023-08-18T13:00
+                      pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+                      description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+                      examples:
+                        - 2026-12-11T13:20
+                        - 2026-12-11T13:20/2026-12-12T15:30
+                        - 2026-12-11/2026-12-12
                     transport:
                       type: object
                       unevaluatedProperties: false
@@ -2043,6 +2033,10 @@ components:
         count:
           type: integer
           minimum: 0
+          description: |
+            Total number of items matching the filters, across all pages.
+            A client calculating its own offsets adds the number of items
+            received to `offset`, and stops when `offset` reaches `count`.
         items:
           type: array
           minItems: 0
@@ -2068,7 +2062,9 @@ components:
               timestamp:
                 type: string
                 format: date-time
-                # UTC MUST be used!
+                pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+                description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+                example: 2026-12-11T13:20:00Z
               isCancelled:
                 type: boolean
               isActive:
@@ -2136,10 +2132,13 @@ components:
                       description: The party identifier of the assigning party defined by the _Supplier_.
                     dateTime:
                       type: string
-                      minLength: 4
+                      pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(.\d+)?)?Z?)?$
                       description: |
-                        The dateTime when the referenced item was created or updated. 
-                        It MUST be local or UTC date-time expressed in ISO 8601
+                        The date time expressed in ISO 8601, when the referenced item was created or updated. Allowing other date time formats than timestamps to also support referenced items added manually.
+                      examples:
+                        - 2026-12-11T13:20:00Z
+                        - 2026-12-11T13:20
+                        - 2026-12-11
                     lineItemNumber:
                       type: integer
                       minimum: 0
@@ -2147,6 +2146,8 @@ components:
               lineItemCount:
                 type: integer
                 minimum: 1
+        resourceMetaData:
+          $ref: "#/components/schemas/ResourceMetaData"
         links:
           $ref: "#/components/schemas/PaginationLinks"
     LogisticsDeliveryNoteById:
@@ -2170,7 +2171,9 @@ components:
         timestamp:
           type: string
           format: date-time
-          # UTC MUST be used!
+          pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+          description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+          example: 2026-12-11T13:20:00Z
         isCancelled:
           type: boolean
         isActive:
@@ -2232,10 +2235,13 @@ components:
                 description: The party identifier of the assigning party defined by the _Supplier_.
               dateTime:
                 type: string
-                minLength: 4
+                pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(.\d+)?)?Z?)?$
                 description: |
-                  The dateTime when the referenced item was created or updated. 
-                  It MUST be local or UTC date-time expressed in ISO 8601
+                  The date time expressed in ISO 8601, when the referenced item was created or updated. Allowing other date time formats than timestamps to also support referenced items added manually.
+                examples:
+                  - 2026-12-11T13:20:00Z
+                  - 2026-12-11T13:20
+                  - 2026-12-11
               lineItemNumber:
                 type: integer
                 minimum: 0
@@ -2262,41 +2268,38 @@ components:
                 $ref: "#/components/schemas/Party"
               estimatedLoadingDateTime:
                 type: string
-                minLength: 4
-                description: |-
-                  It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                  - 2023-08-16T13:00/2023-08-18T13:00
-                  - 2023-08-16/2023-08-18
-                  - 2023-08-16T13:00/P2D
-                  - P2D/2023-08-18T13:00
+                pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+                description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+                examples:
+                  - 2026-12-11T13:20
+                  - 2026-12-11T13:20/2026-12-12T15:30
+                  - 2026-12-11/2026-12-12
               actualLoadingDateTime:
                 type: string
-                minLength: 4
-                description: |-
-                  It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone).
+                pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$
+                description: It MUST be a local-date-time expressed in ISO 8601 without a time zone.
+                example: 2026-12-11T13:20
               estimatedDepartureDateTime:
                 type: string
-                minLength: 4
-                description: |-
-                  It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                  - 2023-08-16T13:00/2023-08-18T13:00
-                  - 2023-08-16/2023-08-18
-                  - 2023-08-16T13:00/P2D
-                  - P2D/2023-08-18T13:00
+                pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+                description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+                examples:
+                  - 2026-12-11T13:20
+                  - 2026-12-11T13:20/2026-12-12T15:30
+                  - 2026-12-11/2026-12-12
               actualDepartureDateTime:
                 type: string
-                minLength: 4
-                description: |-
-                  It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone).
+                pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$
+                description: It MUST be a local-date-time expressed in ISO 8601 without a time zone.
+                example: 2026-12-11T13:20
               estimatedArrivalDateTime:
                 type: string
-                minLength: 4
-                description: |-
-                  It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                  - 2023-08-16T13:00/2023-08-18T13:00
-                  - 2023-08-16/2023-08-18
-                  - 2023-08-16T13:00/P2D
-                  - P2D/2023-08-18T13:00
+                pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+                description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+                examples:
+                  - 2026-12-11T13:20
+                  - 2026-12-11T13:20/2026-12-12T15:30
+                  - 2026-12-11/2026-12-12
               transport:
                 type: object
                 unevaluatedProperties: false
@@ -2977,6 +2980,8 @@ components:
                               - ThousandSquareFeet
                               - ThousandSquareInches
                               - Yard
+        resourceMetaData:
+          $ref: "#/components/schemas/ResourceMetaData"
     LogisticsGoodsReceiptById:
       type: object
       unevaluatedProperties: false
@@ -2998,7 +3003,9 @@ components:
         timestamp:
           type: string
           format: date-time
-          # UTC MUST be used!
+          pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+          description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+          example: 2026-12-11T13:20:00Z
         isCancelled:
           type: boolean
         isActive:
@@ -3024,27 +3031,19 @@ components:
         deliveryNoteTimestamp:
           type: string
           format: date-time
-          # UTC MUST be used!
-        arrivalDateTime:
+          pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+          description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+          example: 2026-12-11T13:20:00Z
+        actualArrivalDateTime:
           type: string
-          minLength: 4
-          description: |-
-            It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-            - 2023-08-16T13:00
-            - 2023-08-16T13:00/2023-08-18T13:00
-            - 2023-08-16/2023-08-18
-            - 2023-08-16T13:00/P2D
-            - P2D/2023-08-18T13:00
-        unloadingDateTime:
+          pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$
+          description: It MUST be a local-date-time expressed in ISO 8601 without a time zone.
+          example: 2026-12-11T13:20
+        actualUnloadingDateTime:
           type: string
-          minLength: 4
-          description: |-
-            It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-            - 2023-08-16T13:00
-            - 2023-08-16T13:00/2023-08-18T13:00
-            - 2023-08-16/2023-08-18
-            - 2023-08-16T13:00/P2D
-            - P2D/2023-08-18T13:00
+          pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$
+          description: It MUST be a local-date-time expressed in ISO 8601 without a time zone.
+          example: 2026-12-11T13:20
         shipToLocation:
           $ref: "#/components/schemas/Location"
         lineItems:
@@ -3377,6 +3376,10 @@ components:
         count:
           type: integer
           minimum: 0
+          description: |
+            Total number of items matching the filters, across all pages.
+            A client calculating its own offsets adds the number of items
+            received to `offset`, and stops when `offset` reaches `count`.
         items:
           type: array
           minItems: 0
@@ -3402,7 +3405,9 @@ components:
               timestamp:
                 type: string
                 format: date-time
-                # UTC MUST be used!
+                pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+                description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+                example: 2026-12-11T13:20:00Z
               isCancelled:
                 type: boolean
               isActive:
@@ -3465,10 +3470,13 @@ components:
                       description: The party identifier of the assigning party defined by the _Supplier_.
                     dateTime:
                       type: string
-                      minLength: 4
+                      pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(.\d+)?)?Z?)?$
                       description: |
-                        The dateTime when the referenced item was created or updated. 
-                        It MUST be local or UTC date-time expressed in ISO 8601
+                        The date time expressed in ISO 8601, when the referenced item was created or updated. Allowing other date time formats than timestamps to also support referenced items added manually.
+                      examples:
+                        - 2026-12-11T13:20:00Z
+                        - 2026-12-11T13:20
+                        - 2026-12-11
                     lineItemNumber:
                       type: integer
                       minimum: 0
@@ -3499,7 +3507,9 @@ components:
         timestamp:
           type: string
           format: date-time
-          # UTC MUST be used!
+          pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+          description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+          example: 2026-12-11T13:20:00Z
         isCancelled:
           type: boolean
         isActive:
@@ -3556,10 +3566,13 @@ components:
                 description: The party identifier of the assigning party defined by the _Supplier_.
               dateTime:
                 type: string
-                minLength: 4
+                pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(.\d+)?)?Z?)?$
                 description: |
-                  The dateTime when the referenced item was created or updated. 
-                  It MUST be local or UTC date-time expressed in ISO 8601
+                  The date time expressed in ISO 8601, when the referenced item was created or updated. Allowing other date time formats than timestamps to also support referenced items added manually.
+                examples:
+                  - 2026-12-11T13:20:00Z
+                  - 2026-12-11T13:20
+                  - 2026-12-11
               lineItemNumber:
                 type: integer
                 minimum: 0
@@ -3657,31 +3670,28 @@ components:
                 minLength: 1
               requestedLoadingDateTime:
                 type: string
-                minLength: 4
-                description: |-
-                  It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                  - 2023-08-16T13:00/2023-08-18T13:00
-                  - 2023-08-16/2023-08-18
-                  - 2023-08-16T13:00/P2D
-                  - P2D/2023-08-18T13:00
+                pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+                description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+                examples:
+                  - 2026-12-11T13:20
+                  - 2026-12-11T13:20/2026-12-12T15:30
+                  - 2026-12-11/2026-12-12
               requestedDepartureDateTime:
                 type: string
-                minLength: 4
-                description: |-
-                  It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                  - 2023-08-16T13:00/2023-08-18T13:00
-                  - 2023-08-16/2023-08-18
-                  - 2023-08-16T13:00/P2D
-                  - P2D/2023-08-18T13:00
+                pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+                description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+                examples:
+                  - 2026-12-11T13:20
+                  - 2026-12-11T13:20/2026-12-12T15:30
+                  - 2026-12-11/2026-12-12
               requestedArrivalDateTime:
                 type: string
-                minLength: 4
-                description: |-
-                  It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                  - 2023-08-16T13:00/2023-08-18T13:00
-                  - 2023-08-16/2023-08-18
-                  - 2023-08-16T13:00/P2D
-                  - P2D/2023-08-18T13:00
+                pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+                description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+                examples:
+                  - 2026-12-11T13:20
+                  - 2026-12-11T13:20/2026-12-12T15:30
+                  - 2026-12-11/2026-12-12
               transport:
                 type: object
                 unevaluatedProperties: false
@@ -4354,6 +4364,10 @@ components:
         count:
           type: integer
           minimum: 0
+          description: |
+            Total number of items matching the filters, across all pages.
+            A client calculating its own offsets adds the number of items
+            received to `offset`, and stops when `offset` reaches `count`.
         items:
           type: array
           minItems: 0
@@ -4379,7 +4393,9 @@ components:
               timestamp:
                 type: string
                 format: date-time
-                # UTC MUST be used!       
+                pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+                description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+                example: 2026-12-11T13:20:00Z      
               isActive:
                 type: boolean
               logisticsSupplierParty:
@@ -4483,7 +4499,9 @@ components:
         timestamp:
           type: string
           format: date-time
-          # UTC MUST be used!    
+          pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+          description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+          example: 2026-12-11T13:20:00Z   
         isActive:
           type: boolean
         logisticsSupplierParty:
@@ -4714,6 +4732,7 @@ components:
                     type: boolean
                   damages:
                     type: array
+                    minItems: 1
                     items:
                       type: object
                       unevaluatedProperties: false
@@ -4767,6 +4786,10 @@ components:
         count:
           type: integer
           minimum: 0
+          description: |
+            Total number of items matching the filters, across all pages.
+            A client calculating its own offsets adds the number of items
+            received to `offset`, and stops when `offset` reaches `count`.
         items:
           type: array
           minItems: 0
@@ -4791,7 +4814,9 @@ components:
               timestamp:
                 type: string
                 format: date-time
-                # UTC MUST be used!
+                pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+                description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+                example: 2026-12-11T13:20:00Z
               isCancelled:
                 type: boolean
               isActive:
@@ -4852,14 +4877,19 @@ components:
                       description: The party identifier of the assigning party defined by the _Supplier_.
                     dateTime:
                       type: string
-                      minLength: 4
+                      pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(.\d+)?)?Z?)?$
                       description: |
-                        The dateTime when the referenced item was created or updated. 
-                        It MUST be local or UTC date-time expressed in ISO 8601
+                        The date time expressed in ISO 8601, when the referenced item was created or updated. Allowing other date time formats than timestamps to also support referenced items added manually.
+                      examples:
+                        - 2026-12-11T13:20:00Z
+                        - 2026-12-11T13:20
+                        - 2026-12-11
                     lineItemNumber:
                       type: integer
                       minimum: 0
                       description: A line item number in the referenced item.
+        resourceMetaData:
+          $ref: "#/components/schemas/ResourceMetaData"
         links:
           $ref: "#/components/schemas/PaginationLinks"
     LogisticsShipmentById:
@@ -4883,7 +4913,9 @@ components:
         timestamp:
           type: string
           format: date-time
-          # UTC MUST be used!
+          pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+          description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+          example: 2026-12-11T13:20:00Z
         isActive:
           type: boolean
         isCancelled:
@@ -4900,169 +4932,6 @@ components:
           $ref: "#/components/schemas/Party"
         carrierParty:
           $ref: "#/components/schemas/Party"
-        references:
-          type: array
-          minItems: 1
-          items:
-            type: object
-            unevaluatedProperties: false
-            required:
-              - type
-              - assignedBy
-            anyOf:
-              - required:
-                  - id
-              - required:
-                  - number
-                  - assigningPartyIdentifierBySupplier
-            dependentRequired:
-              number:
-                - assigningPartyIdentifierBySupplier
-            properties:
-              type:
-                description: The type of the referenced item.
-                type: string
-                enum:
-                  - DeliveryNote
-                  - DeliveryInstruction
-                  - LoadingInstruction
-                  - Shipment
-              assignedBy:
-                description: The business role of the assigning party.
-                type: string
-                enum:
-                  - Forwarder
-                  - Supplier
-                  - WarehouseOperator
-              id:
-                type: string
-                format: uuid
-                description: The uuid of the referenced item given by the assigning party.
-              number:
-                type: string
-                minLength: 1
-                description: The identifier of the referenced item given by the assigning party.
-              assigningPartyIdentifierBySupplier:
-                type: string
-                minLength: 1
-                description: The party identifier of the assigning party defined by the _Supplier_.
-              dateTime:
-                type: string
-                minLength: 4
-                description: |
-                  The dateTime when the referenced item was created or updated. 
-                  It MUST be local or UTC date-time expressed in ISO 8601
-              lineItemNumber:
-                type: integer
-                minimum: 0
-                description: A line item number in the referenced item.
-        statusArrivalShipFromLocation:
-          type: string
-          enum:
-            - OnTime
-            - Early
-            - Delayed
-        statusArrivalShipToLocation:
-          type: string
-          enum:
-            - OnTime
-            - Early
-            - Delayed
-        scheduledDateTimeOfArrivalShipFromLocation:
-          type: string
-          minLength: 4
-          description: |-
-            It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-            - 2023-08-16T13:00/2023-08-18T13:00
-            - 2023-08-16/2023-08-18
-            - 2023-08-16T13:00/P2D
-            - P2D/2023-08-18T13:00
-        estimatedDateTimeOfArrivalShipFromLocation:
-          type: string
-          minLength: 4
-          description: |-
-            It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-            - 2023-08-16T13:00/2023-08-18T13:00
-            - 2023-08-16/2023-08-18
-            - 2023-08-16T13:00/P2D
-            - P2D/2023-08-18T13:00
-        actualDateTimeOfArrivalShipFromLocation:
-          type: string
-          minLength: 4
-          description: It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone)
-        scheduledDateTimeOfArrivalShipToLocation:
-          type: string
-          minLength: 4
-          description: |-
-            It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-            - 2023-08-16T13:00/2023-08-18T13:00
-            - 2023-08-16/2023-08-18
-            - 2023-08-16T13:00/P2D
-            - P2D/2023-08-18T13:00
-        estimatedDateTimeOfArrivalShipToLocation:
-          type: string
-          minLength: 4
-          description: |-
-            It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-            - 2023-08-16T13:00/2023-08-18T13:00
-            - 2023-08-16/2023-08-18
-            - 2023-08-16T13:00/P2D
-            - P2D/2023-08-18T13:00
-        actualDateTimeOfArrivalShipToLocation:
-          type: string
-          minLength: 4
-          description: It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone)
-        eventType:
-          type: string
-          enum:
-            - ArrivedAtShipFromLocation
-            - ArrivedAtShipToLocation
-            - Berthed
-            - Completed
-            - CostBasisCompleted
-            - CustomsInspected
-            - CustomsReleased
-            - DepartedToShipFromLocation
-            - DepartedToShipToLocation
-            - GatedInShipFromLocation
-            - GatedInShipToLocation
-            - GatedOutShipFromLocation
-            - GatedOutShipToLocation
-            - Incident
-            - LoadingStarted
-            - LoadingCompleted
-            - OnRouteToShipFromLocation
-            - OnRouteToShipToLocation
-            - Planned
-            - Scheduled
-            - Stuffed
-            - TrafficJam
-            - Unberthed
-            - UnloadingStarted
-            - UnloadingCompleted
-            - Unstuffed
-        eventTimestamp:
-          type: string
-          format: date-time
-          # UTC MUST be used!
-        eventLocation:
-          type: object
-          unevaluatedProperties: false
-          properties:
-            name:
-              type: string
-              minLength: 1
-            coordinatesWGS84:
-              type: object
-              unevaluatedProperties: false
-              required:
-                - latitude
-                - longitude
-              properties:
-                latitude:
-                  type: number
-                longitude:
-                  type: number
         transport:
           type: object
           unevaluatedProperties: false
@@ -5374,10 +5243,10 @@ components:
                 waitingTimeBeforeLoading:
                   type: string
                   format: duration
-                unLoadingTime:
+                unloadingTime:
                   type: string
                   format: duration
-                waitingTimeBeforeUnLoading:
+                waitingTimeBeforeUnloading:
                   type: string
                   format: duration  
                 costNetAmount:
@@ -5385,16 +5254,17 @@ components:
                   type: object
                   unevaluatedProperties: false
                   required:
+                    - type
                     - value
-                    - uom
+                    - currency
                   properties:
                     type:
                       type: string
                       enum:
-                        - actual
-                        - contracted
-                        - estimated
-                        - planned
+                        - Actual
+                        - Contracted
+                        - Estimated
+                        - Planned
                     value:
                       type: number
                       exclusiveMinimum: 0
@@ -5446,6 +5316,184 @@ components:
                             enum:
                               - KilogramCO2
                               - KilogramCO2e
+        latestEvent:
+          type: object
+          unevaluatedProperties: false
+          required:
+            - id
+            - timestamp
+            - type
+          properties:
+            id:
+              type: string
+              format: uuid
+            timestamp:
+              type: string
+              format: date-time
+              pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+              description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+              example: 2026-12-11T13:20:00Z
+            type:
+              type: string
+              enum:
+                - ArrivedAtShipFromLocation
+                - ArrivedAtShipToLocation
+                - Berthed
+                - Completed
+                - CostBasisCompleted
+                - CustomsInspected
+                - CustomsReleased
+                - DepartedToShipFromLocation
+                - DepartedToShipToLocation
+                - GatedInShipFromLocation
+                - GatedInShipToLocation
+                - GatedOutShipFromLocation
+                - GatedOutShipToLocation
+                - Incident
+                - LoadingStarted
+                - LoadingCompleted
+                - OnRouteToShipFromLocation
+                - OnRouteToShipToLocation
+                - Planned
+                - Scheduled
+                - Stuffed
+                - TrafficJam
+                - Unberthed
+                - UnloadingStarted
+                - UnloadingCompleted
+                - Unstuffed
+            location:
+              type: object
+              unevaluatedProperties: false
+              properties:
+                name:
+                  type: string
+                  minLength: 1
+                coordinatesWgs84:
+                  type: object
+                  unevaluatedProperties: false
+                  required:
+                    - latitude
+                    - longitude
+                  properties:
+                    latitude:
+                      type: number
+                    longitude:
+                      type: number
+            references:
+              type: array
+              minItems: 1
+              items:
+                type: object
+                unevaluatedProperties: false
+                required:
+                  - type
+                  - assignedBy
+                anyOf:
+                  - required:
+                      - id
+                  - required:
+                      - number
+                      - assigningPartyIdentifierBySupplier
+                dependentRequired:
+                  number:
+                    - assigningPartyIdentifierBySupplier
+                properties:
+                  type:
+                    description: The type of the referenced item.
+                    type: string
+                    enum:
+                      - DeliveryNote
+                      - DeliveryInstruction
+                      - LoadingInstruction
+                  assignedBy:
+                    description: The business role of the assigning party.
+                    type: string
+                    enum:
+                      - Forwarder
+                      - Supplier
+                      - WarehouseOperator
+                  id:
+                    type: string
+                    format: uuid
+                    description: The uuid of the referenced item given by the assigning party.
+                  number:
+                    type: string
+                    minLength: 1
+                    description: The identifier of the referenced item given by the assigning party.
+                  assigningPartyIdentifierBySupplier:
+                    type: string
+                    minLength: 1
+                    description: The party identifier of the assigning party defined by the _Supplier_.
+                  dateTime:
+                    type: string
+                    pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(.\d+)?)?Z?)?$
+                    description: |
+                      The date time expressed in ISO 8601, when the referenced item was created or updated. Allowing other date time formats than timestamps to also support referenced items added manually.
+                    examples:
+                      - 2026-12-11T13:20:00Z
+                      - 2026-12-11T13:20
+                      - 2026-12-11
+                  lineItemNumber:
+                    type: integer
+                    minimum: 0
+                    description: A line item number in the referenced item.
+            statusArrivalShipFromLocation:
+              type: string
+              enum:
+                - OnTime
+                - Early
+                - Delayed
+            statusArrivalShipToLocation:
+              type: string
+              enum:
+                - OnTime
+                - Early
+                - Delayed
+            scheduledArrivalShipFromLocationDateTime:
+              type: string
+              pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+              description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+              examples:
+                - 2026-12-11T13:20
+                - 2026-12-11T13:20/2026-12-12T15:30
+                - 2026-12-11/2026-12-12
+            estimatedArrivalShipFromLocationDateTime:
+              type: string
+              pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+              description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+              examples:
+                - 2026-12-11T13:20
+                - 2026-12-11T13:20/2026-12-12T15:30
+                - 2026-12-11/2026-12-12
+            actualArrivalShipFromLocationDateTime:
+              type: string
+              pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$
+              description: It MUST be a local-date-time expressed in ISO 8601 without a time zone.
+              example: 2026-12-11T13:20
+            scheduledArrivalShipToLocationDateTime:
+              type: string
+              pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+              description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+              examples:
+                - 2026-12-11T13:20
+                - 2026-12-11T13:20/2026-12-12T15:30
+                - 2026-12-11/2026-12-12
+            estimatedArrivalShipToLocationDateTime:
+              type: string
+              pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+              description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+              examples:
+                - 2026-12-11T13:20
+                - 2026-12-11T13:20/2026-12-12T15:30
+                - 2026-12-11/2026-12-12
+            actualArrivalShipToLocationDateTime:
+              type: string
+              pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$
+              description: It MUST be a local-date-time expressed in ISO 8601 without a time zone.
+              example: 2026-12-11T13:20
+        resourceMetaData:
+          $ref: "#/components/schemas/ResourceMetaData"
     ListOfLogisticsLoadingInstructions:
       type: object
       unevaluatedProperties: false
@@ -5456,6 +5504,10 @@ components:
         count:
           type: integer
           minimum: 0
+          description: |
+            Total number of items matching the filters, across all pages.
+            A client calculating its own offsets adds the number of items
+            received to `offset`, and stops when `offset` reaches `count`.
         items:
           type: array
           minItems: 0
@@ -5481,7 +5533,9 @@ components:
               timestamp:
                 type: string
                 format: date-time
-                # UTC MUST be used!
+                pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+                description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+                example: 2026-12-11T13:20:00Z
               isCancelled:
                 type: boolean
               isActive:
@@ -5545,10 +5599,13 @@ components:
                       description: The party identifier of the assigning party defined by the _Supplier_.
                     dateTime:
                       type: string
-                      minLength: 4
+                      pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(.\d+)?)?Z?)?$
                       description: |
-                        The dateTime when the referenced item was created or updated. 
-                        It MUST be local or UTC date-time expressed in ISO 8601
+                        The date time expressed in ISO 8601, when the referenced item was created or updated. Allowing other date time formats than timestamps to also support referenced items added manually.
+                      examples:
+                        - 2026-12-11T13:20:00Z
+                        - 2026-12-11T13:20
+                        - 2026-12-11
                     lineItemNumber:
                       type: integer
                       minimum: 0
@@ -5556,6 +5613,8 @@ components:
               lineItemCount:
                 type: integer
                 minimum: 1
+        resourceMetaData:
+          $ref: "#/components/schemas/ResourceMetaData"
         links:
           $ref: "#/components/schemas/PaginationLinks"
     LogisticsLoadingInstructionById:
@@ -5579,7 +5638,9 @@ components:
         timestamp:
           type: string
           format: date-time
-          # UTC MUST be used!
+          pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$
+          description: It MUST contain a date-time expressed in UTC, ending with the letter "Z".
+          example: 2026-12-11T13:20:00Z
         isCancelled:
           type: boolean
         isActive:
@@ -5637,10 +5698,13 @@ components:
                 description: The party identifier of the assigning party defined by the _Supplier_.
               dateTime:
                 type: string
-                minLength: 4
+                pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(.\d+)?)?Z?)?$
                 description: |
-                  The dateTime when the referenced item was created or updated. 
-                  It MUST be local or UTC date-time expressed in ISO 8601
+                  The date time expressed in ISO 8601, when the referenced item was created or updated. Allowing other date time formats than timestamps to also support referenced items added manually.
+                examples:
+                  - 2026-12-11T13:20:00Z
+                  - 2026-12-11T13:20
+                  - 2026-12-11
               lineItemNumber:
                 type: integer
                 minimum: 0
@@ -5738,31 +5802,28 @@ components:
                 minLength: 1
               requestedLoadingDateTime:
                 type: string
-                minLength: 4
-                description: |-
-                  It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                  - 2023-08-16T13:00/2023-08-18T13:00
-                  - 2023-08-16/2023-08-18
-                  - 2023-08-16T13:00/P2D
-                  - P2D/2023-08-18T13:00
+                pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+                description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+                examples:
+                  - 2026-12-11T13:20
+                  - 2026-12-11T13:20/2026-12-12T15:30
+                  - 2026-12-11/2026-12-12
               requestedDepartureDateTime:
                 type: string
-                minLength: 4
-                description: |-
-                  It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                  - 2023-08-16T13:00/2023-08-18T13:00
-                  - 2023-08-16/2023-08-18
-                  - 2023-08-16T13:00/P2D
-                  - P2D/2023-08-18T13:00
+                pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+                description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+                examples:
+                  - 2026-12-11T13:20
+                  - 2026-12-11T13:20/2026-12-12T15:30
+                  - 2026-12-11/2026-12-12
               requestedArrivalDateTime:
                 type: string
-                minLength: 4
-                description: |-
-                  It MUST be local date-time expressed in ISO8601 (preferably without explicit time-zone), excluding duration alone, but including intervals such as the following:
-                  - 2023-08-16T13:00/2023-08-18T13:00
-                  - 2023-08-16/2023-08-18
-                  - 2023-08-16T13:00/P2D
-                  - P2D/2023-08-18T13:00
+                pattern: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?(/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?$
+                description:  It MUST be a local-date-time or a local-date-time interval expressed in ISO 8601 without a time zone.
+                examples:
+                  - 2026-12-11T13:20
+                  - 2026-12-11T13:20/2026-12-12T15:30
+                  - 2026-12-11/2026-12-12
               transport:
                 type: object
                 unevaluatedProperties: false
@@ -6425,3 +6486,5 @@ components:
                                     - ThousandSquareFeet
                                     - ThousandSquareInches
                                     - Yard
+        resourceMetaData:
+          $ref: "#/components/schemas/ResourceMetaData"
