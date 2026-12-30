@@ -1098,7 +1098,8 @@ components:
       type: object
       unevaluatedProperties: false
       description: |
-        `next` is omitted on the last page. Each `href` keeps the active filters and `limit`.
+        `prev` is omitted on the first page.`next` is omitted on the last page. 
+        Each `href` keeps the active filters and `limit`.
       properties:
         first:
           type: object
