@@ -10,7 +10,7 @@ Endpoints used in this use case
  
 * `GET /logistics-inventory-changes`
 * `GET /logistics-inventory-changes/{logisticsInventoryChangeId}`
-* `POST /logistics-inventory-changes`
+* `PUT /logistics-inventory-changes/{logisticsInventoryChangeId}`
 
 ## Simplification
 
@@ -80,11 +80,11 @@ In this scenario, the status is dispatchStop.
 **Scenario B:** Damage reporting
 
 This should illustrate the process when reporting the damage of a paper reel. In this scenario 2 paper reels has been damaged during handling at the _logistics supplier_ as well as the follow up of the damage and outcome of decision how the damage should be handled. 
-The _logistics supplier_ should always report the damage place, type and cause. In this scenario the _Logistics supplier_ is able to repair the reel and should update the _supplier_ by posting an _inventory changes_ with refurbished status change and the new weight.
+The _logistics supplier_ should always report the damage place, type and cause. In this scenario the _Logistics supplier_ is able to repair the reel and should update the _supplier_ by putting an _inventory changes_ with refurbished status change and the new weight.
 
-1. _Logistics supplier_ **post** the _inventory changes_ to the _supplier_ to inform about damages.
+1. _Logistics supplier_ **puts/creates** the _inventory changes_ to the _supplier_ to inform about damages.
 
-2. _Logistics supplier_ **post** the _inventory changes_ to the _supplier_ to inform about refurbishment.
+2. _Logistics supplier_ **puts/creates** the _inventory changes_ to the _supplier_ to inform about refurbishment.
 
 
 
@@ -328,7 +328,7 @@ The _logistics supplier_ sends an API request to the _supplier_ in order to be a
 ```text
 curl --request POST \
   --url 'http://localhost:3040/tokens' \
-  --header 'X-Provider-State: UC2_Interaction_0_of_Scenario_A' \
+  --header 'X-Provider-State: UC2_Interaction_0_of_Scenario_B' \
   --user 'public-36297346:private-ce2d3cf4' \
   --header 'Content-Type: application/x-www-form-urlencoded' \
   --data 'grant_type=client_credentials'
@@ -348,11 +348,11 @@ If all goes well, the _logistics supplier_ will receive a response like this:
 
 #### UC2_Interaction 1 of Scenario B (Report damage)
 
-The _logistics supplier_ post an _inventory change_ API to the _supplier_ reporting damage status:
+The _logistics supplier_ puts an _inventory change_ API to the _supplier_ reporting damage status:
 
-```json
-curl --request POST --verbose \
-  --url 'http://localhost:3040/logistics-inventory-changes' \
+```text
+curl --request PUT --verbose \
+  --url 'http://localhost:3040/logistics-inventory-changes/3a562400-da0e-48ef-986c-3e83dfe02063' \
   --header 'X-Provider-State: UC2_Interaction_1_of_Scenario_B' \
   --header 'Authorization: Bearer a4f071c3-fe1f-4a45-9eae-07ddcb5bed26' \
   --header 'Content-Type: application/json' \
@@ -530,14 +530,16 @@ curl --request POST --verbose \
   }'
 ```
 
+If all goes well, the _supplier_ responds with the HTTP status code `201 Created`, without response body.
+
 
 #### UC2_Interaction 2 of Scenario B (Report refurbishment)
 
-The _logistics supplier_ post an _inventory change_ API to the _supplier_ reporting 1 package as refurbished with new weight:
+The _logistics supplier_ puts an _inventory change_ API to the _supplier_ reporting 1 package as refurbished with new weight:
 
-```json
-curl --request POST --verbose \
-  --url 'http://localhost:3040/logistics-inventory-changes' \
+```text
+curl --request PUT --verbose \
+  --url 'http://localhost:3040/logistics-inventory-changes/56f514f5-a21f-417c-8620-a891a12d7182' \
   --header 'X-Provider-State: UC2_Interaction_2_of_Scenario_B' \
   --header 'Authorization: Bearer a4f071c3-fe1f-4a45-9eae-07ddcb5bed26' \
   --header 'Content-Type: application/json' \
@@ -649,3 +651,5 @@ curl --request POST --verbose \
     ]
   }'
 ```
+
+If all goes well, the _supplier_ responds with the HTTP status code `201 Created`, without response body.
