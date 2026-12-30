@@ -1024,8 +1024,8 @@ curl --request PUT --verbose \
     "isComplete": true,
     "deliveryNoteNumber": "LDN12345",
     "deliveryNoteTimestamp": "2024-05-16T11:46:39Z",
-    "arrivalDateTime": "2024-05-18T11:08:36",
-    "unloadingDateTime": "2024-05-18T11:10:04"
+    "actualArrivalDateTime": "2024-05-18T11:08:36",
+    "actualUnloadingDateTime": "2024-05-18T11:10:04"
   }'
 ```
 
@@ -2617,8 +2617,8 @@ curl --request PUT --verbose \
     "isComplete": true,
     "deliveryNoteNumber": "LDN12345",
     "deliveryNoteTimestamp": "2024-05-16T11:46:39Z",
-    "arrivalDateTime": "2024-05-18T11:08:36",
-    "unloadingDateTime": "2024-05-18T11:10:04"
+    "actualArrivalDateTime": "2024-05-18T11:08:36",
+    "actualUnloadingDateTime": "2024-05-18T11:10:04"
   }'
 ```
 
@@ -2645,8 +2645,8 @@ curl --request PUT --verbose \
     "isComplete": true,
     "deliveryNoteNumber": "LDN12345",
     "deliveryNoteTimestamp": "2024-05-16T11:46:39Z",
-    "arrivalDateTime": "2024-05-18T11:08:36",
-    "unloadingDateTime": "2024-05-18T11:10:04",
+    "actualArrivalDateTime": "2024-05-18T11:08:36",
+    "actualUnloadingDateTime": "2024-05-18T11:10:04",
     "lineItems": [
       {
         "number": 1,
